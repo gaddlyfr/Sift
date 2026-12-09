@@ -132,6 +132,11 @@ struct SettingsView: View {
                     .buttonStyle(.destructive)
                     .disabled(history.entries.isEmpty)
             }
+            if !history.entries.isEmpty {
+                HistoryChartView(entries: history.entries)
+                    .padding(.vertical, Theme.Spacing.s)
+                Divider().overlay(Theme.Colors.border)
+            }
             if history.entries.isEmpty {
                 Text("Historia jest pusta.")
                     .font(.callout)

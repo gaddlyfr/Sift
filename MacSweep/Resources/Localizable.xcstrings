@@ -883,6 +883,16 @@
         }
       }
     },
+    "Miesiące": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Months"
+          }
+        }
+      }
+    },
     "Na baterii": {
       "localizations": {
         "en": {
@@ -1195,6 +1205,26 @@
         }
       }
     },
+    "Okres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Period"
+          }
+        }
+      }
+    },
+    "Okres wykresu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chart period"
+          }
+        }
+      }
+    },
     "Opróżnij cache DNS": {
       "localizations": {
         "en": {
@@ -1211,6 +1241,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optimize"
+          }
+        }
+      }
+    },
+    "Ostatnie 12 miesięcy: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 12 months: %@"
+          }
+        }
+      }
+    },
+    "Ostatnie 12 tygodni: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 12 weeks: %@"
           }
         }
       }
@@ -2021,6 +2071,16 @@
         }
       }
     },
+    "Tygodnie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weeks"
+          }
+        }
+      }
+    },
     "Tylko odczyt": {
       "localizations": {
         "en": {
@@ -2743,6 +2803,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Free up RAM"
+          }
+        }
+      }
+    },
+    "Zwolnione miejsce": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Space freed"
+          }
+        }
+      }
+    },
+    "Zwolniono": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freed"
           }
         }
       }
