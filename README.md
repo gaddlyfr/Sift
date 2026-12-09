@@ -55,7 +55,7 @@ cd MacSweep
 ./scripts/install.sh
 ```
 
-Skrypt zbuduje wersję Release (universal: Apple Silicon + Intel), skopiuje ją do `/Applications` (albo `~/Applications`, jeśli brak uprawnień zapisu) i uruchomi. Aplikacja zbudowana lokalnie nie jest blokowana przez Gatekeepera.
+Skrypt zbuduje wersję Release (universal: Apple Silicon + Intel) w katalogu tymczasowym, skopiuje ją do `/Applications` (albo `~/Applications`, jeśli brak uprawnień zapisu) i uruchomi. Aplikacja zbudowana lokalnie nie jest blokowana przez Gatekeepera.
 
 ### Sposób 3: ręczne budowanie (dla programistów)
 
@@ -101,6 +101,31 @@ MacSweep nie jest sandboxowany i potrzebuje dostępu do `~/Library`, żeby przes
 **Po aktualizacji lub przebudowaniu:** aplikacja jest podpisywana ad hoc, więc każda nowa wersja ma inny podpis i macOS może „zapomnieć” uprawnienie. Wtedy wyłącz i włącz przełącznik przy MacSweep albo usuń wpis (−) i dodaj aplikację ponownie.
 
 Bez Full Disk Access można kontynuować („Kontynuuj z ograniczonym dostępem”) — wtedy chronione katalogi są pomijane, a błędy dostępu trafiają do raportu zamiast powodować awarię.
+
+## Rozwiązywanie problemów
+
+**`resource fork, Finder information, or similar detritus not allowed` / `Command CodeSign failed`**
+
+Projekt leży w folderze synchronizowanym z iCloud Drive (np. Biurko lub Dokumenty), który dokleja do plików atrybuty Findera, a `codesign` ich nie akceptuje. Rozwiązania:
+
+- zaktualizuj repozytorium (`git pull`) i uruchom ponownie `./scripts/install.sh` — skrypt buduje w katalogu tymczasowym i sam czyści atrybuty,
+- albo sklonuj projekt poza iCloud, np. do `~/Developer`:
+  ```bash
+  mkdir -p ~/Developer && cd ~/Developer
+  git clone https://github.com/gaddlyfr/MacSweep.git && cd MacSweep
+  ./scripts/install.sh
+  ```
+- przy ręcznym budowaniu wyczyść atrybuty i build: `xattr -cr . && rm -rf build`, a potem zbuduj ponownie.
+
+**„Nie można otworzyć MacSweep” / „Apple nie może zweryfikować…”** — patrz krok 4 w [Sposobie 1](#sposób-1-gotowa-aplikacja-najprostszy).
+
+**Ikona w Docku jest pustym szablonem** — macOS ma w pamięci podręcznej starą wersję. Zamknij MacSweep i wykonaj:
+```bash
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/MacSweep.app
+killall Dock
+```
+
+**Brak dostępu do plików mimo nadania uprawnienia** — po aktualizacji wyłącz i włącz przełącznik MacSweep w „Pełny dostęp do dysku”.
 
 ## Odinstalowanie MacSweep
 

@@ -22,10 +22,20 @@ fi
 echo "➜ Generuję projekt…"
 xcodegen generate --quiet
 
-echo "➜ Buduję MacSweep (Release)…"
-xcodebuild -scheme MacSweep -configuration Release -destination 'generic/platform=macOS' build -quiet
+# Budujemy poza folderem projektu: foldery synchronizowane z iCloud (np. Biurko, Dokumenty)
+# doklejają do plików atrybuty Findera, przez które codesign zgłasza błąd
+# "resource fork, Finder information, or similar detritus not allowed".
+BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/MacSweep-build.XXXXXX")"
+trap 'rm -rf "$BUILD_DIR"' EXIT
 
-APP="build/Release/MacSweep.app"
+# Czyścimy rozszerzone atrybuty w źródłach (trafiają do paczki aplikacji).
+xattr -cr MacSweep 2>/dev/null || true
+
+echo "➜ Buduję MacSweep (Release)…"
+xcodebuild -scheme MacSweep -configuration Release -destination 'generic/platform=macOS' \
+  SYMROOT="$BUILD_DIR" OBJROOT="$BUILD_DIR/obj" build -quiet
+
+APP="$BUILD_DIR/Release/MacSweep.app"
 DEST="/Applications"
 if [[ ! -w "$DEST" ]]; then
   DEST="$HOME/Applications"
@@ -34,7 +44,7 @@ fi
 
 osascript -e 'quit app "MacSweep"' >/dev/null 2>&1 || true
 rm -rf "$DEST/MacSweep.app"
-cp -R "$APP" "$DEST/"
+ditto "$APP" "$DEST/MacSweep.app"
 echo "✅ Zainstalowano: $DEST/MacSweep.app"
 echo "   Nadaj „Pełny dostęp do dysku”: Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku."
 open "$DEST/MacSweep.app"
