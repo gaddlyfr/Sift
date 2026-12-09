@@ -32,7 +32,7 @@ Są trzy sposoby — wybierz jeden.
 
 ### Sposób 1: gotowa aplikacja (najprostszy)
 
-1. Wejdź w [**Releases**](https://github.com/gaddlyfr/MacSweep/releases/latest) i pobierz `MacSweep-1.0.0.zip`.
+1. Wejdź w [**Releases**](https://github.com/gaddlyfr/MacSweep/releases/latest) i pobierz plik `MacSweep-<wersja>.zip` (np. `MacSweep-1.0.1.zip`).
 2. Kliknij dwukrotnie pobrany plik `.zip` — rozpakuje się `MacSweep.app`.
 3. Przeciągnij `MacSweep.app` do folderu **Aplikacje** (`/Applications`).
 4. Pierwsze uruchomienie: aplikacja nie jest podpisana certyfikatem Apple Developer ani notaryzowana, więc macOS ją zablokuje komunikatem „Nie można otworzyć MacSweep” / „Apple nie może zweryfikować…”. Żeby ją odblokować:

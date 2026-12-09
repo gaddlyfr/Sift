@@ -1,5 +1,5 @@
 #!/usr/bin/env swift
-// Generuje ikonę aplikacji MacSweep (czarne tło, fioletowa miotła z iskrami).
+// Generuje ikonę aplikacji MacSweep (czarne tło, fioletowy kryształ z iskrami).
 // Użycie: swift scripts/generate_icon.swift MacSweep/Resources/Assets.xcassets/AppIcon.appiconset
 import CoreGraphics
 import Foundation
@@ -76,7 +76,7 @@ func drawIcon(size: Int) -> CGImage? {
 
     // Poświata akcentu.
     let glow = CGGradient(colorsSpace: colorSpace, colors: [color(0x7C3CFF, 0.5), color(0x4B1FA8, 0.0)] as CFArray, locations: [0, 1])!
-    context.drawRadialGradient(glow, startCenter: CGPoint(x: 470, y: 430), startRadius: 0, endCenter: CGPoint(x: 470, y: 430), endRadius: 420, options: [])
+    context.drawRadialGradient(glow, startCenter: CGPoint(x: 512, y: 512), startRadius: 0, endCenter: CGPoint(x: 512, y: 512), endRadius: 430, options: [])
     context.restoreGState()
 
     // Obramowanie 1 px (w skali ikony).
@@ -85,62 +85,83 @@ func drawIcon(size: Int) -> CGImage? {
     context.setLineWidth(4)
     context.strokePath()
 
-    // Miotła obrócona o 35°.
-    context.saveGState()
-    context.translateBy(x: 540, y: 470)
-    context.rotate(by: .pi * 35 / 180)
+    // Kryształ: heksagonalny kwarc z ostrymi końcami, fasety w odcieniach fioletu.
+    let top = CGPoint(x: 512, y: 850)
+    let bottom = CGPoint(x: 512, y: 175)
+    let a = CGPoint(x: 330, y: 650), b = CGPoint(x: 445, y: 615), c = CGPoint(x: 579, y: 615), d = CGPoint(x: 694, y: 650)
+    let e = CGPoint(x: 330, y: 385), f = CGPoint(x: 445, y: 350), g = CGPoint(x: 579, y: 350), h = CGPoint(x: 694, y: 385)
 
-    // Trzonek.
-    let handle = CGPath(roundedRect: CGRect(x: -22, y: 60, width: 44, height: 360), cornerWidth: 22, cornerHeight: 22, transform: nil)
+    func facet(_ points: [CGPoint], _ from: UInt32, _ to: UInt32, start: CGPoint, end: CGPoint) {
+        let path = CGMutablePath()
+        path.addLines(between: points)
+        path.closeSubpath()
+        context.saveGState()
+        context.addPath(path)
+        context.clip()
+        let gradient = CGGradient(colorsSpace: colorSpace, colors: [color(from), color(to)] as CFArray, locations: [0, 1])!
+        context.drawLinearGradient(gradient, start: start, end: end, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+        context.restoreGState()
+    }
+
+    // Poświata pod kryształem.
     context.saveGState()
-    context.addPath(handle)
-    context.clip()
-    context.drawLinearGradient(accent, start: CGPoint(x: 0, y: 420), end: CGPoint(x: 0, y: 60), options: [])
+    context.setShadow(offset: .zero, blur: 90, color: color(0x8B5CF6, 0.85))
+    let silhouette = CGMutablePath()
+    silhouette.addLines(between: [top, d, h, bottom, e, a])
+    silhouette.closeSubpath()
+    context.addPath(silhouette)
+    context.setFillColor(color(0x6A3CF0))
+    context.fillPath()
     context.restoreGState()
 
-    // Opaska.
-    let band = CGPath(roundedRect: CGRect(x: -70, y: 20, width: 140, height: 56), cornerWidth: 16, cornerHeight: 16, transform: nil)
-    context.addPath(band)
-    context.setFillColor(color(0xE9E0FF))
-    context.fillPath()
+    // Korona (górne fasety).
+    facet([top, a, b], 0xC9B3FF, 0x9B72FF, start: top, end: a)
+    facet([top, b, c], 0xF0E8FF, 0xB79CFF, start: top, end: CGPoint(x: 512, y: 615))
+    facet([top, c, d], 0xA582FF, 0x7442F0, start: top, end: d)
+    // Korpus.
+    facet([a, b, f, e], 0x8D5EFA, 0x6230E0, start: a, end: f)
+    facet([b, c, g, f], 0xB497FF, 0x7D4DF5, start: CGPoint(x: 512, y: 615), end: CGPoint(x: 512, y: 350))
+    facet([c, d, h, g], 0x5A2BD0, 0x3B1896, start: c, end: h)
+    // Spód.
+    facet([e, f, bottom], 0x5226C2, 0x2E1275, start: e, end: bottom)
+    facet([f, g, bottom], 0x7A48F2, 0x3D1A9C, start: CGPoint(x: 512, y: 350), end: bottom)
+    facet([g, h, bottom], 0x34148A, 0x1C0A4D, start: h, end: bottom)
 
-    // Włosie: trapez rozszerzający się ku dołowi.
-    let bristles = CGMutablePath()
-    bristles.move(to: CGPoint(x: -66, y: 24))
-    bristles.addLine(to: CGPoint(x: 66, y: 24))
-    bristles.addQuadCurve(to: CGPoint(x: 150, y: -250), control: CGPoint(x: 120, y: -100))
-    bristles.addQuadCurve(to: CGPoint(x: -150, y: -250), control: CGPoint(x: 0, y: -280))
-    bristles.addQuadCurve(to: CGPoint(x: -66, y: 24), control: CGPoint(x: -120, y: -100))
-    bristles.closeSubpath()
-    context.saveGState()
-    context.addPath(bristles)
-    context.clip()
-    context.drawLinearGradient(accent, start: CGPoint(x: -150, y: 24), end: CGPoint(x: 150, y: -260), options: [])
-    // Linie włosia.
-    context.setStrokeColor(color(0x000000, 0.28))
-    context.setLineWidth(7)
+    // Krawędzie.
+    context.setLineJoin(.round)
     context.setLineCap(.round)
-    for index in -4...4 {
-        let x = CGFloat(index) * 28
-        context.move(to: CGPoint(x: x * 0.55, y: 0))
-        context.addLine(to: CGPoint(x: x * 1.05, y: -270))
+    context.setStrokeColor(color(0xEDE4FF, 0.45))
+    context.setLineWidth(4)
+    for segment in [[top, b], [top, c], [a, b], [b, c], [c, d], [b, f], [c, g], [e, f], [f, g], [g, h], [f, bottom], [g, bottom]] {
+        context.move(to: segment[0])
+        context.addLine(to: segment[1])
     }
     context.strokePath()
-    context.restoreGState()
-    context.restoreGState()
+    context.addPath(silhouette)
+    context.setStrokeColor(color(0xD9C8FF, 0.6))
+    context.setLineWidth(5)
+    context.strokePath()
+
+    // Odblask na środkowej fasecie.
+    let shine = CGMutablePath()
+    shine.addLines(between: [CGPoint(x: 470, y: 590), CGPoint(x: 500, y: 590), CGPoint(x: 482, y: 380), CGPoint(x: 462, y: 380)])
+    shine.closeSubpath()
+    context.addPath(shine)
+    context.setFillColor(color(0xFFFFFF, 0.28))
+    context.fillPath()
 
     // Iskry.
     func sparkle(_ center: CGPoint, _ radius: CGFloat, _ alpha: CGFloat) {
         context.saveGState()
-        context.setShadow(offset: .zero, blur: radius * 0.6, color: color(0x9D6BFF, 0.95))
+        context.setShadow(offset: .zero, blur: radius * 0.7, color: color(0xA98BFF, 0.95))
         context.addPath(sparklePath(center: center, radius: radius))
-        context.setFillColor(color(0xF1EAFF, alpha))
+        context.setFillColor(color(0xF6F0FF, alpha))
         context.fillPath()
         context.restoreGState()
     }
-    sparkle(CGPoint(x: 300, y: 330), 95, 1)
-    sparkle(CGPoint(x: 420, y: 215), 44, 0.9)
-    sparkle(CGPoint(x: 225, y: 470), 30, 0.8)
+    sparkle(CGPoint(x: 735, y: 760), 70, 1)
+    sparkle(CGPoint(x: 290, y: 290), 46, 0.9)
+    sparkle(CGPoint(x: 790, y: 610), 26, 0.8)
 
     return context.makeImage()
 }
