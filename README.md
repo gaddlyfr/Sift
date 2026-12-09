@@ -1,0 +1,166 @@
+<p align="center">
+  <img src="docs/logo.png" width="160" alt="Logo MacSweep">
+</p>
+
+<h1 align="center">MacSweep</h1>
+
+<p align="center">
+  Natywny optymalizator macOS „jednym kliknięciem” — SwiftUI, czarny motyw, bez telemetrii i bez połączeń z internetem.<br>
+  macOS 14+ · Apple Silicon i Intel
+</p>
+
+---
+
+Kliknij **„Optymalizuj”** → MacSweep równolegle skanuje cache, logi, pliki tymczasowe, cache przeglądarek, Xcode, narzędzia deweloperskie, Kosz, stare pobrane pliki i nieużywane aplikacje → pokazuje podsumowanie z checkboxami → po kliknięciu **„Wyczyść X GB”** przenosi zaznaczone elementy do Kosza.
+
+## Funkcje
+
+| Sekcja | Co robi |
+|---|---|
+| **Pulpit** | Przycisk „Optymalizuj”, CPU, RAM (z presją pamięci), dysk, czas pracy, bateria, ostatnie czyszczenie — odświeżane co 2 s |
+| **Smart Scan** | Skan → podsumowanie (rozwijane kategorie, odznaczanie pojedynczych elementów) → czyszczenie → ekran sukcesu |
+| **Czyszczenie** | Szczegółowa tabela kategorii z ostatniego skanu, sortowanie po rozmiarze/nazwie/dacie |
+| **Deinstalator** | Aplikacje z `/Applications` i `~/Applications` + pozostałości w 10 lokalizacjach `~/Library` |
+| **Elementy startowe** | LaunchAgents/LaunchDaemons; włączanie/wyłączanie agentów użytkownika; SMAppService |
+| **Duże pliki** | Pliki > 100 MB w katalogu domowym, grupowane (wideo, archiwa, obrazy dysków, inne), Quick Look |
+| **Konserwacja** | Cache DNS, `purge`, indeks Spotlight, baza Launch Services |
+| **Ustawienia** | Progi, wykluczenia, tryb Kosz / trwałe usuwanie, historia czyszczeń |
+
+## Instalacja
+
+Są trzy sposoby — wybierz jeden.
+
+### Sposób 1: gotowa aplikacja (najprostszy)
+
+1. Wejdź w [**Releases**](https://github.com/gaddlyfr/MacSweep/releases/latest) i pobierz `MacSweep-1.0.0.zip`.
+2. Kliknij dwukrotnie pobrany plik `.zip` — rozpakuje się `MacSweep.app`.
+3. Przeciągnij `MacSweep.app` do folderu **Aplikacje** (`/Applications`).
+4. Pierwsze uruchomienie: aplikacja nie jest podpisana certyfikatem Apple Developer ani notaryzowana, więc macOS ją zablokuje komunikatem „Nie można otworzyć MacSweep” / „Apple nie może zweryfikować…”. Żeby ją odblokować:
+   - spróbuj otworzyć MacSweep raz (kliknij **Gotowe** w komunikacie),
+   - otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół do sekcji **Ochrona** i kliknij **„Otwórz mimo to”**, potem potwierdź hasłem lub Touch ID.
+
+   Albo jednym poleceniem w Terminalu:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/MacSweep.app
+   ```
+5. Nadaj **Pełny dostęp do dysku** — patrz [niżej](#nadawanie-pełnego-dostępu-do-dysku-full-disk-access).
+
+### Sposób 2: skrypt instalacyjny (ze źródeł)
+
+Wymaga **Xcode** (z App Store) i [Homebrew](https://brew.sh) (skrypt sam doinstaluje XcodeGen).
+
+```bash
+git clone https://github.com/gaddlyfr/MacSweep.git
+cd MacSweep
+./scripts/install.sh
+```
+
+Skrypt zbuduje wersję Release (universal: Apple Silicon + Intel), skopiuje ją do `/Applications` (albo `~/Applications`, jeśli brak uprawnień zapisu) i uruchomi. Aplikacja zbudowana lokalnie nie jest blokowana przez Gatekeepera.
+
+### Sposób 3: ręczne budowanie (dla programistów)
+
+Wymagania: macOS 14+, Xcode 15.3+ (Swift 5.10+), [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```bash
+brew install xcodegen                                  # jednorazowo
+xcodegen generate                                      # generuje MacSweep.xcodeproj
+xcodebuild -scheme MacSweep -configuration Debug build
+open build/Debug/MacSweep.app
+```
+
+Testy:
+
+```bash
+xcodebuild -scheme MacSweep test
+```
+
+Albo wszystko naraz (generowanie, build, testy, tylko błędy i podsumowanie):
+
+```bash
+./scripts/check.sh
+```
+
+Wersja Release jako universal binary:
+
+```bash
+xcodebuild -scheme MacSweep -configuration Release -destination 'generic/platform=macOS' build
+# wynik: build/Release/MacSweep.app
+```
+
+> `MacSweep.xcodeproj` jest generowany z `project.yml` i nie trafia do repozytorium. Zmiany w konfiguracji projektu wprowadzaj w `project.yml`.
+
+## Nadawanie „Pełnego dostępu do dysku” (Full Disk Access)
+
+MacSweep nie jest sandboxowany i potrzebuje dostępu do `~/Library`, żeby przeskanować cache i pozostałości po aplikacjach. Przy starcie aplikacja sprawdza uprawnienie i — jeśli go brak — pokazuje ekran z instrukcją.
+
+1. Otwórz **Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku**
+   (albo kliknij „Otwórz Ustawienia systemowe” na ekranie powitalnym MacSweep).
+2. Kliknij **+**, wskaż `MacSweep.app` w folderze Aplikacje i włącz przełącznik.
+3. Wróć do MacSweep i kliknij **„Sprawdź ponownie”**. Jeśli system o to poprosi, uruchom aplikację ponownie.
+
+**Po aktualizacji lub przebudowaniu:** aplikacja jest podpisywana ad hoc, więc każda nowa wersja ma inny podpis i macOS może „zapomnieć” uprawnienie. Wtedy wyłącz i włącz przełącznik przy MacSweep albo usuń wpis (−) i dodaj aplikację ponownie.
+
+Bez Full Disk Access można kontynuować („Kontynuuj z ograniczonym dostępem”) — wtedy chronione katalogi są pomijane, a błędy dostępu trafiają do raportu zamiast powodować awarię.
+
+## Odinstalowanie MacSweep
+
+```bash
+rm -rf /Applications/MacSweep.app
+rm -rf ~/Library/Application\ Support/MacSweep      # historia czyszczeń
+defaults delete com.local.macsweep                   # ustawienia
+```
+
+Usuń też wpis MacSweep z **Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku**.
+
+## Bezpieczeństwo
+
+- **Domyślnie wszystko trafia do Kosza** (`FileManager.trashItem`). Trwałe usuwanie tylko po włączeniu w Ustawieniach, z dodatkowym potwierdzeniem.
+- **`SafetyGuard`** (`MacSweep/Services/SafetyGuard.swift`) sprawdza każdą ścieżkę przed usunięciem. Twarde blokady:
+  `/System`, `/usr`, `/bin`, `/sbin`, `/private/var/db`, `/Library/Apple` i inne lokalizacje systemowe; aplikacje `com.apple.*`; pęki kluczy; iCloud (`~/Library/Mobile Documents`); Poczta; Wiadomości; biblioteki Zdjęć; dokumenty i zdjęcia (przy automatycznym czyszczeniu); kontenery uruchomionych aplikacji; wykluczenia użytkownika; same katalogi-korzenie (`~/Library/Caches`, `~/Downloads`…). Ścieżki są normalizowane (`..`, wielkość liter), a symlinki rozwiązywane — oba warianty muszą przejść kontrolę.
+- Zawsze pokazywane jest podsumowanie przed usunięciem czegokolwiek. Elementy ryzykowne (stare pobrane pliki, nieużywane aplikacje, archiwa Xcode, cache uruchomionych aplikacji) są domyślnie odznaczone.
+- Skanery nie podążają za symlinkami. Błędy uprawnień są pomijane i raportowane.
+- Operacje administracyjne (Konserwacja) używają `NSAppleScript` z `do shell script … with administrator privileges` — hasło wpisujesz w systemowym oknie, MacSweep go nie widzi i nie przechowuje.
+- Brak telemetrii i połączeń sieciowych.
+
+## Dane lokalne
+
+- Ustawienia: `UserDefaults` (`com.local.macsweep`)
+- Historia czyszczeń: `~/Library/Application Support/MacSweep/history.json`
+
+## Struktura
+
+```
+MacSweep/
+├── project.yml                 konfiguracja XcodeGen
+├── MacSweep/
+│   ├── App/                    MacSweepApp, AppState
+│   ├── Theme/                  paleta, odstępy, komponenty bazowe (karty, przyciski, pierścienie)
+│   ├── Views/                  ekrany i komponenty UI
+│   ├── ViewModels/             @Observable, @MainActor
+│   ├── Services/               skanery, SafetyGuard, TrashService, launchd, konserwacja…
+│   ├── Models/
+│   └── Resources/              Assets.xcassets, Info.plist, Localizable.xcstrings
+├── MacSweepTests/              testy jednostkowe (pliki tylko w katalogach tymczasowych)
+└── scripts/
+    ├── install.sh              buduje Release i instaluje w /Applications
+    ├── check.sh                generowanie projektu + build + testy
+    ├── generate_icon.swift     generuje ikonę aplikacji do AppIcon.appiconset
+    └── update_strings.py       aktualizuje Localizable.xcstrings z kluczy wyemitowanych przez kompilator
+```
+
+## Lokalizacja
+
+Językiem źródłowym jest **polski** (klucze w kodzie to polskie teksty), drugim — **angielski**. Po dodaniu nowych tekstów do UI:
+
+```bash
+xcodebuild -scheme MacSweep -configuration Debug build
+python3 -I scripts/update_strings.py     # dopisuje nowe klucze, wypisuje brakujące tłumaczenia EN
+```
+
+Brakujące tłumaczenia dodaj w słowniku `EN` w skrypcie albo bezpośrednio w `Localizable.xcstrings` w Xcode.
+
+## Ikona
+
+```bash
+swift scripts/generate_icon.swift MacSweep/Resources/Assets.xcassets/AppIcon.appiconset
+```
