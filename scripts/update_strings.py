@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aktualizuje MacSweep/Resources/Localizable.xcstrings na podstawie kluczy wyemitowanych przez kompilator.
+"""Aktualizuje Sift/Resources/Localizable.xcstrings na podstawie kluczy wyemitowanych przez kompilator.
 
 Użycie (po zbudowaniu projektu):
     python3 -I scripts/update_strings.py
@@ -15,8 +15,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOG = os.path.join(ROOT, "MacSweep/Resources/Localizable.xcstrings")
-STRINGSDATA = os.path.join(ROOT, "build/MacSweep.build/*/MacSweep.build/Objects-normal/*/*.stringsdata")
+CATALOG = os.path.join(ROOT, "Sift/Resources/Localizable.xcstrings")
+STRINGSDATA = os.path.join(ROOT, "build/Sift.build/*/Sift.build/Objects-normal/*/*.stringsdata")
 
 EN = {
     "%@ z %@": "%1$@ of %2$@",
@@ -41,7 +41,7 @@ EN = {
     "Archiwa zawierają symbole do analizy awarii — usuń tylko, jeśli ich nie potrzebujesz": "Archives contain symbols for crash analysis — remove only if you don't need them",
     "Archiwum: %@": "Archive: %@",
     "Bateria": "Battery",
-    "Bez tego uprawnienia nie można przeskanować cache, logów ani pozostałości po aplikacjach w ~/Library. MacSweep działa wyłącznie lokalnie — nie łączy się z internetem.": "Without this permission caches, logs and app leftovers in ~/Library can't be scanned. MacSweep works entirely locally — it never connects to the internet.",
+    "Bez tego uprawnienia nie można przeskanować cache, logów ani pozostałości po aplikacjach w ~/Library. Sift działa wyłącznie lokalnie — nie łączy się z internetem.": "Without this permission caches, logs and app leftovers in ~/Library can't be scanned. Sift works entirely locally — it never connects to the internet.",
     "Brak aplikacji": "No apps",
     "Brak danych o użyciu": "No usage data",
     "Brak dużych plików": "No large files",
@@ -98,9 +98,9 @@ EN = {
     "Logi": "Logs",
     "Lokalizacja systemowa — chroniona": "System location — protected",
     "MB": "MB",
-    "MacSweep": "MacSweep",
-    "MacSweep działa w pełni lokalnie: bez telemetrii i bez połączeń z internetem.": "MacSweep works fully locally: no telemetry and no internet connections.",
-    "MacSweep potrzebuje pełnego dostępu do dysku": "MacSweep needs Full Disk Access",
+    "Sift": "Sift",
+    "Sift działa w pełni lokalnie: bez telemetrii i bez połączeń z internetem.": "Sift works fully locally: no telemetry and no internet connections.",
+    "Sift potrzebuje pełnego dostępu do dysku": "Sift needs Full Disk Access",
     "Miejsce zostanie odzyskane po opróżnieniu Kosza.": "The space will be reclaimed when you empty the Trash.",
     "Na baterii": "On battery",
     "Naprawia zduplikowane pozycje w menu „Otwórz za pomocą” i złe ikony.": "Fixes duplicate entries in the “Open With” menu and wrong icons.",
@@ -193,10 +193,10 @@ EN = {
     "Szukaj aplikacji": "Search apps",
     "Szybki podgląd": "Quick Look",
     "Tryb usuwania": "Removal mode",
-    "Tych ścieżek i aplikacji MacSweep nigdy nie ruszy.": "MacSweep will never touch these paths and apps.",
+    "Tych ścieżek i aplikacji Sift nigdy nie ruszy.": "Sift will never touch these paths and apps.",
     "Tylko odczyt": "Read-only",
     "Uprawnienia i prywatność": "Permissions & privacy",
-    "Uruchamiaj MacSweep po zalogowaniu": "Open MacSweep at login",
+    "Uruchamiaj Sift po zalogowaniu": "Open Sift at login",
     "Uruchamiane dla każdego użytkownika. Tylko do odczytu.": "Launched for every user. Read-only.",
     "Uruchamiane po zalogowaniu, tylko dla Ciebie. Możesz je włączać i wyłączać.": "Launched after you log in, just for you. You can turn them on and off.",
     "Uruchom": "Run",
@@ -213,13 +213,13 @@ EN = {
     "Usługi działające w tle z uprawnieniami systemu. Tylko do odczytu.": "Background services running with system privileges. Read-only.",
     "Uwaga: elementów nie będzie można odzyskać. Przed każdym czyszczeniem pojawi się dodatkowe potwierdzenie.": "Warning: items can't be recovered. An extra confirmation will appear before every cleanup.",
     "Użycie procesora": "CPU usage",
-    "W sekcji „Pełny dostęp do dysku” włącz przełącznik przy MacSweep (lub dodaj aplikację przyciskiem „+”).": "In “Full Disk Access”, turn on the switch next to MacSweep (or add the app with the “+” button).",
+    "W sekcji „Pełny dostęp do dysku” włącz przełącznik przy Sift (lub dodaj aplikację przyciskiem „+”).": "In “Full Disk Access”, turn on the switch next to Sift (or add the app with the “+” button).",
     "W toku…": "In progress…",
     "W ustawieniach włączono trwałe usuwanie. Zaznaczonych elementów (%@) nie będzie można odzyskać z Kosza.": "Permanent deletion is enabled in Settings. The selected items (%@) can't be recovered from the Trash.",
     "Wczytywanie aplikacji…": "Loading apps…",
     "Wczytywanie…": "Loading…",
     "Wideo": "Video",
-    "Wróć tutaj i kliknij „Sprawdź ponownie”. Jeśli system o to poprosi, uruchom MacSweep ponownie.": "Come back here and click “Check again”. If the system asks, relaunch MacSweep.",
+    "Wróć tutaj i kliknij „Sprawdź ponownie”. Jeśli system o to poprosi, uruchom Sift ponownie.": "Come back here and click “Check again”. If the system asks, relaunch Sift.",
     "Wszystko czyste": "All clean",
     "Wybierz kategorię": "Choose a category",
     "Wyczyścić historię?": "Clear history?",

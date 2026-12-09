@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Buduje MacSweep ze źródeł (Release, universal) i instaluje w /Applications.
+# Buduje Sift ze źródeł (Release, universal) i instaluje w /Applications.
 # Użycie: ./scripts/install.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -25,26 +25,26 @@ xcodegen generate --quiet
 # Budujemy poza folderem projektu: foldery synchronizowane z iCloud (np. Biurko, Dokumenty)
 # doklejają do plików atrybuty Findera, przez które codesign zgłasza błąd
 # "resource fork, Finder information, or similar detritus not allowed".
-BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/MacSweep-build.XXXXXX")"
+BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/Sift-build.XXXXXX")"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
 # Czyścimy rozszerzone atrybuty w źródłach (trafiają do paczki aplikacji).
-xattr -cr MacSweep 2>/dev/null || true
+xattr -cr Sift 2>/dev/null || true
 
-echo "➜ Buduję MacSweep (Release)…"
-xcodebuild -scheme MacSweep -configuration Release -destination 'generic/platform=macOS' \
+echo "➜ Buduję Sift (Release)…"
+xcodebuild -scheme Sift -configuration Release -destination 'generic/platform=macOS' \
   SYMROOT="$BUILD_DIR" OBJROOT="$BUILD_DIR/obj" build -quiet
 
-APP="$BUILD_DIR/Release/MacSweep.app"
+APP="$BUILD_DIR/Release/Sift.app"
 DEST="/Applications"
 if [[ ! -w "$DEST" ]]; then
   DEST="$HOME/Applications"
   mkdir -p "$DEST"
 fi
 
-osascript -e 'quit app "MacSweep"' >/dev/null 2>&1 || true
-rm -rf "$DEST/MacSweep.app"
-ditto "$APP" "$DEST/MacSweep.app"
-echo "✅ Zainstalowano: $DEST/MacSweep.app"
+osascript -e 'quit app "Sift"' >/dev/null 2>&1 || true
+rm -rf "$DEST/Sift.app"
+ditto "$APP" "$DEST/Sift.app"
+echo "✅ Zainstalowano: $DEST/Sift.app"
 echo "   Nadaj „Pełny dostęp do dysku”: Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku."
-open "$DEST/MacSweep.app"
+open "$DEST/Sift.app"

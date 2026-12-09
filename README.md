@@ -1,17 +1,19 @@
 <p align="center">
-  <img src="docs/logo.png" width="160" alt="Logo MacSweep">
+  <img src="docs/logo.png" width="160" alt="Logo Sift">
 </p>
 
-<h1 align="center">MacSweep</h1>
+<h1 align="center">Sift</h1>
 
 <p align="center">
   Natywny optymalizator macOS „jednym kliknięciem” — SwiftUI, czarny motyw, bez telemetrii i bez połączeń z internetem.<br>
   macOS 14+ · Apple Silicon i Intel
 </p>
 
+> Dawniej **MacSweep**. Po instalacji Sift przenosi ustawienia i historię czyszczeń automatycznie. Pełny dostęp do dysku trzeba nadać ponownie (dla Sift), a starą aplikację możesz usunąć.
+
 ---
 
-Kliknij **„Optymalizuj”** → MacSweep równolegle skanuje cache, logi, pliki tymczasowe, cache przeglądarek, Xcode, narzędzia deweloperskie, Kosz, stare pobrane pliki i nieużywane aplikacje → pokazuje podsumowanie z checkboxami → po kliknięciu **„Wyczyść X GB”** przenosi zaznaczone elementy do Kosza.
+Kliknij **„Optymalizuj”** → Sift równolegle skanuje cache, logi, pliki tymczasowe, cache przeglądarek, Xcode, narzędzia deweloperskie, Kosz, stare pobrane pliki i nieużywane aplikacje → pokazuje podsumowanie z checkboxami → po kliknięciu **„Wyczyść X GB”** przenosi zaznaczone elementy do Kosza.
 
 ## Funkcje
 
@@ -32,16 +34,16 @@ Są trzy sposoby — wybierz jeden.
 
 ### Sposób 1: gotowa aplikacja (najprostszy)
 
-1. Wejdź w [**Releases**](https://github.com/gaddlyfr/MacSweep/releases/latest) i pobierz plik `MacSweep-<wersja>.zip` (np. `MacSweep-1.0.1.zip`).
-2. Kliknij dwukrotnie pobrany plik `.zip` — rozpakuje się `MacSweep.app`.
-3. Przeciągnij `MacSweep.app` do folderu **Aplikacje** (`/Applications`).
-4. Pierwsze uruchomienie: aplikacja nie jest podpisana certyfikatem Apple Developer ani notaryzowana, więc macOS ją zablokuje komunikatem „Nie można otworzyć MacSweep” / „Apple nie może zweryfikować…”. Żeby ją odblokować:
-   - spróbuj otworzyć MacSweep raz (kliknij **Gotowe** w komunikacie),
+1. Wejdź w [**Releases**](https://github.com/gaddlyfr/Sift/releases/latest) i pobierz plik `Sift-<wersja>.zip` (np. `Sift-1.0.1.zip`).
+2. Kliknij dwukrotnie pobrany plik `.zip` — rozpakuje się `Sift.app`.
+3. Przeciągnij `Sift.app` do folderu **Aplikacje** (`/Applications`).
+4. Pierwsze uruchomienie: aplikacja nie jest podpisana certyfikatem Apple Developer ani notaryzowana, więc macOS ją zablokuje komunikatem „Nie można otworzyć Sift” / „Apple nie może zweryfikować…”. Żeby ją odblokować:
+   - spróbuj otworzyć Sift raz (kliknij **Gotowe** w komunikacie),
    - otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół do sekcji **Ochrona** i kliknij **„Otwórz mimo to”**, potem potwierdź hasłem lub Touch ID.
 
    Albo jednym poleceniem w Terminalu:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/MacSweep.app
+   xattr -dr com.apple.quarantine /Applications/Sift.app
    ```
 5. Nadaj **Pełny dostęp do dysku** — patrz [niżej](#nadawanie-pełnego-dostępu-do-dysku-full-disk-access).
 
@@ -50,8 +52,8 @@ Są trzy sposoby — wybierz jeden.
 Wymaga **Xcode** (z App Store) i [Homebrew](https://brew.sh) (skrypt sam doinstaluje XcodeGen).
 
 ```bash
-git clone https://github.com/gaddlyfr/MacSweep.git
-cd MacSweep
+git clone https://github.com/gaddlyfr/Sift.git
+cd Sift
 ./scripts/install.sh
 ```
 
@@ -63,15 +65,15 @@ Wymagania: macOS 14+, Xcode 15.3+ (Swift 5.10+), [XcodeGen](https://github.com/y
 
 ```bash
 brew install xcodegen                                  # jednorazowo
-xcodegen generate                                      # generuje MacSweep.xcodeproj
-xcodebuild -scheme MacSweep -configuration Debug build
-open build/Debug/MacSweep.app
+xcodegen generate                                      # generuje Sift.xcodeproj
+xcodebuild -scheme Sift -configuration Debug build
+open build/Debug/Sift.app
 ```
 
 Testy:
 
 ```bash
-xcodebuild -scheme MacSweep test
+xcodebuild -scheme Sift test
 ```
 
 Albo wszystko naraz (generowanie, build, testy, tylko błędy i podsumowanie):
@@ -83,22 +85,22 @@ Albo wszystko naraz (generowanie, build, testy, tylko błędy i podsumowanie):
 Wersja Release jako universal binary:
 
 ```bash
-xcodebuild -scheme MacSweep -configuration Release -destination 'generic/platform=macOS' build
-# wynik: build/Release/MacSweep.app
+xcodebuild -scheme Sift -configuration Release -destination 'generic/platform=macOS' build
+# wynik: build/Release/Sift.app
 ```
 
-> `MacSweep.xcodeproj` jest generowany z `project.yml` i nie trafia do repozytorium. Zmiany w konfiguracji projektu wprowadzaj w `project.yml`.
+> `Sift.xcodeproj` jest generowany z `project.yml` i nie trafia do repozytorium. Zmiany w konfiguracji projektu wprowadzaj w `project.yml`.
 
 ## Nadawanie „Pełnego dostępu do dysku” (Full Disk Access)
 
-MacSweep nie jest sandboxowany i potrzebuje dostępu do `~/Library`, żeby przeskanować cache i pozostałości po aplikacjach. Przy starcie aplikacja sprawdza uprawnienie i — jeśli go brak — pokazuje ekran z instrukcją.
+Sift nie jest sandboxowany i potrzebuje dostępu do `~/Library`, żeby przeskanować cache i pozostałości po aplikacjach. Przy starcie aplikacja sprawdza uprawnienie i — jeśli go brak — pokazuje ekran z instrukcją.
 
 1. Otwórz **Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku**
-   (albo kliknij „Otwórz Ustawienia systemowe” na ekranie powitalnym MacSweep).
-2. Kliknij **+**, wskaż `MacSweep.app` w folderze Aplikacje i włącz przełącznik.
-3. Wróć do MacSweep i kliknij **„Sprawdź ponownie”**. Jeśli system o to poprosi, uruchom aplikację ponownie.
+   (albo kliknij „Otwórz Ustawienia systemowe” na ekranie powitalnym Sift).
+2. Kliknij **+**, wskaż `Sift.app` w folderze Aplikacje i włącz przełącznik.
+3. Wróć do Sift i kliknij **„Sprawdź ponownie”**. Jeśli system o to poprosi, uruchom aplikację ponownie.
 
-**Po aktualizacji lub przebudowaniu:** aplikacja jest podpisywana ad hoc, więc każda nowa wersja ma inny podpis i macOS może „zapomnieć” uprawnienie. Wtedy wyłącz i włącz przełącznik przy MacSweep albo usuń wpis (−) i dodaj aplikację ponownie.
+**Po aktualizacji lub przebudowaniu:** aplikacja jest podpisywana ad hoc, więc każda nowa wersja ma inny podpis i macOS może „zapomnieć” uprawnienie. Wtedy wyłącz i włącz przełącznik przy Sift albo usuń wpis (−) i dodaj aplikację ponownie.
 
 Bez Full Disk Access można kontynuować („Kontynuuj z ograniczonym dostępem”) — wtedy chronione katalogi są pomijane, a błędy dostępu trafiają do raportu zamiast powodować awarię.
 
@@ -112,60 +114,60 @@ Projekt leży w folderze synchronizowanym z iCloud Drive (np. Biurko lub Dokumen
 - albo sklonuj projekt poza iCloud, np. do `~/Developer`:
   ```bash
   mkdir -p ~/Developer && cd ~/Developer
-  git clone https://github.com/gaddlyfr/MacSweep.git && cd MacSweep
+  git clone https://github.com/gaddlyfr/Sift.git && cd Sift
   ./scripts/install.sh
   ```
 - przy ręcznym budowaniu wyczyść atrybuty i build: `xattr -cr . && rm -rf build`, a potem zbuduj ponownie.
 
-**„Nie można otworzyć MacSweep” / „Apple nie może zweryfikować…”** — patrz krok 4 w [Sposobie 1](#sposób-1-gotowa-aplikacja-najprostszy).
+**„Nie można otworzyć Sift” / „Apple nie może zweryfikować…”** — patrz krok 4 w [Sposobie 1](#sposób-1-gotowa-aplikacja-najprostszy).
 
-**Ikona w Docku jest pustym szablonem** — macOS ma w pamięci podręcznej starą wersję. Zamknij MacSweep i wykonaj:
+**Ikona w Docku jest pustym szablonem** — macOS ma w pamięci podręcznej starą wersję. Zamknij Sift i wykonaj:
 ```bash
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/MacSweep.app
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/Sift.app
 killall Dock
 ```
 
-**Brak dostępu do plików mimo nadania uprawnienia** — po aktualizacji wyłącz i włącz przełącznik MacSweep w „Pełny dostęp do dysku”.
+**Brak dostępu do plików mimo nadania uprawnienia** — po aktualizacji wyłącz i włącz przełącznik Sift w „Pełny dostęp do dysku”.
 
-## Odinstalowanie MacSweep
+## Odinstalowanie Sift
 
 ```bash
-rm -rf /Applications/MacSweep.app
-rm -rf ~/Library/Application\ Support/MacSweep      # historia czyszczeń
-defaults delete com.local.macsweep                   # ustawienia
+rm -rf /Applications/Sift.app
+rm -rf ~/Library/Application\ Support/Sift      # historia czyszczeń
+defaults delete com.local.sift                   # ustawienia
 ```
 
-Usuń też wpis MacSweep z **Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku**.
+Usuń też wpis Sift z **Ustawienia systemowe → Prywatność i ochrona → Pełny dostęp do dysku**.
 
 ## Bezpieczeństwo
 
 - **Domyślnie wszystko trafia do Kosza** (`FileManager.trashItem`). Trwałe usuwanie tylko po włączeniu w Ustawieniach, z dodatkowym potwierdzeniem.
-- **`SafetyGuard`** (`MacSweep/Services/SafetyGuard.swift`) sprawdza każdą ścieżkę przed usunięciem. Twarde blokady:
+- **`SafetyGuard`** (`Sift/Services/SafetyGuard.swift`) sprawdza każdą ścieżkę przed usunięciem. Twarde blokady:
   `/System`, `/usr`, `/bin`, `/sbin`, `/private/var/db`, `/Library/Apple` i inne lokalizacje systemowe; aplikacje `com.apple.*`; pęki kluczy; iCloud (`~/Library/Mobile Documents`); Poczta; Wiadomości; biblioteki Zdjęć; dokumenty i zdjęcia (przy automatycznym czyszczeniu); kontenery uruchomionych aplikacji; wykluczenia użytkownika; same katalogi-korzenie (`~/Library/Caches`, `~/Downloads`…). Ścieżki są normalizowane (`..`, wielkość liter), a symlinki rozwiązywane — oba warianty muszą przejść kontrolę.
 - Zawsze pokazywane jest podsumowanie przed usunięciem czegokolwiek. Elementy ryzykowne (stare pobrane pliki, nieużywane aplikacje, archiwa Xcode, cache uruchomionych aplikacji) są domyślnie odznaczone.
 - Skanery nie podążają za symlinkami. Błędy uprawnień są pomijane i raportowane.
-- Operacje administracyjne (Konserwacja) używają `NSAppleScript` z `do shell script … with administrator privileges` — hasło wpisujesz w systemowym oknie, MacSweep go nie widzi i nie przechowuje.
+- Operacje administracyjne (Konserwacja) używają `NSAppleScript` z `do shell script … with administrator privileges` — hasło wpisujesz w systemowym oknie, Sift go nie widzi i nie przechowuje.
 - Brak telemetrii i połączeń sieciowych.
 
 ## Dane lokalne
 
-- Ustawienia: `UserDefaults` (`com.local.macsweep`)
-- Historia czyszczeń: `~/Library/Application Support/MacSweep/history.json`
+- Ustawienia: `UserDefaults` (`com.local.sift`)
+- Historia czyszczeń: `~/Library/Application Support/Sift/history.json`
 
 ## Struktura
 
 ```
-MacSweep/
+Sift/
 ├── project.yml                 konfiguracja XcodeGen
-├── MacSweep/
-│   ├── App/                    MacSweepApp, AppState
+├── Sift/
+│   ├── App/                    SiftApp, AppState
 │   ├── Theme/                  paleta, odstępy, komponenty bazowe (karty, przyciski, pierścienie)
 │   ├── Views/                  ekrany i komponenty UI
 │   ├── ViewModels/             @Observable, @MainActor
 │   ├── Services/               skanery, SafetyGuard, TrashService, launchd, konserwacja…
 │   ├── Models/
 │   └── Resources/              Assets.xcassets, Info.plist, Localizable.xcstrings
-├── MacSweepTests/              testy jednostkowe (pliki tylko w katalogach tymczasowych)
+├── SiftTests/              testy jednostkowe (pliki tylko w katalogach tymczasowych)
 └── scripts/
     ├── install.sh              buduje Release i instaluje w /Applications
     ├── check.sh                generowanie projektu + build + testy
@@ -178,7 +180,7 @@ MacSweep/
 Językiem źródłowym jest **polski** (klucze w kodzie to polskie teksty), drugim — **angielski**. Po dodaniu nowych tekstów do UI:
 
 ```bash
-xcodebuild -scheme MacSweep -configuration Debug build
+xcodebuild -scheme Sift -configuration Debug build
 python3 -I scripts/update_strings.py     # dopisuje nowe klucze, wypisuje brakujące tłumaczenia EN
 ```
 
@@ -187,7 +189,7 @@ Brakujące tłumaczenia dodaj w słowniku `EN` w skrypcie albo bezpośrednio w `
 ## Ikona
 
 ```bash
-swift scripts/generate_icon.swift MacSweep/Resources/Assets.xcassets/AppIcon.appiconset
+swift scripts/generate_icon.swift Sift/Resources/Assets.xcassets/AppIcon.appiconset
 ```
 
 ## Licencja

@@ -1,6 +1,6 @@
 #!/usr/bin/env swift
-// Generuje ikonę aplikacji MacSweep (czarne tło, fioletowy kryształ z iskrami).
-// Użycie: swift scripts/generate_icon.swift MacSweep/Resources/Assets.xcassets/AppIcon.appiconset
+// Generuje ikonę aplikacji Sift (czarne tło, fioletowy kryształ z iskrami).
+// Użycie: swift scripts/generate_icon.swift Sift/Resources/Assets.xcassets/AppIcon.appiconset
 import CoreGraphics
 import Foundation
 import ImageIO

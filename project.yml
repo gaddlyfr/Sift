@@ -1,4 +1,4 @@
-name: MacSweep
+name: Sift
 options:
   bundleIdPrefix: com.local
   deploymentTarget:
@@ -22,44 +22,44 @@ settings:
       ARCHS: "arm64 x86_64"
       ONLY_ACTIVE_ARCH: NO
 targets:
-  MacSweep:
+  Sift:
     type: application
     platform: macOS
     sources:
-      - path: MacSweep
+      - path: Sift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.macsweep
-        PRODUCT_NAME: MacSweep
-        INFOPLIST_FILE: MacSweep/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.sift
+        PRODUCT_NAME: Sift
+        INFOPLIST_FILE: Sift/Resources/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_APP_SANDBOX: NO
-        MARKETING_VERSION: "1.1.0"
-        CURRENT_PROJECT_VERSION: "3"
-  MacSweepTests:
+        MARKETING_VERSION: "1.2.0"
+        CURRENT_PROJECT_VERSION: "4"
+  SiftTests:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - path: MacSweepTests
+      - path: SiftTests
     dependencies:
-      - target: MacSweep
+      - target: Sift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.local.macsweep.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.sift.tests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: $(BUILT_PRODUCTS_DIR)/MacSweep.app/Contents/MacOS/MacSweep
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Sift.app/Contents/MacOS/Sift
         BUNDLE_LOADER: $(TEST_HOST)
 schemes:
-  MacSweep:
+  Sift:
     build:
       targets:
-        MacSweep: all
-        MacSweepTests: [test]
+        Sift: all
+        SiftTests: [test]
     test:
       config: Debug
       targets:
-        - MacSweepTests
+        - SiftTests
     run:
       config: Debug
