@@ -189,3 +189,7 @@ Brakujące tłumaczenia dodaj w słowniku `EN` w skrypcie albo bezpośrednio w `
 ```bash
 swift scripts/generate_icon.swift MacSweep/Resources/Assets.xcassets/AppIcon.appiconset
 ```
+
+## Licencja
+
+MIT — szczegóły w pliku [LICENSE](LICENSE).
