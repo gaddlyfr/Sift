@@ -24,7 +24,7 @@ Kliknij **„Optymalizuj”** → MacSweep równolegle skanuje cache, logi, plik
 | **Elementy startowe** | LaunchAgents/LaunchDaemons; włączanie/wyłączanie agentów użytkownika; SMAppService |
 | **Duże pliki** | Pliki > 100 MB w katalogu domowym, grupowane (wideo, archiwa, obrazy dysków, inne), Quick Look |
 | **Konserwacja** | Cache DNS, `purge`, indeks Spotlight, baza Launch Services |
-| **Ustawienia** | Progi, wykluczenia, tryb Kosz / trwałe usuwanie, historia czyszczeń |
+| **Ustawienia** | Progi, wykluczenia, tryb Kosz / trwałe usuwanie, historia czyszczeń z wykresem (tygodnie i miesiące) |
 
 ## Instalacja
 
