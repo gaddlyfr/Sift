@@ -23,7 +23,13 @@ struct SiftApp: App {
 
         MenuBarExtra(isInserted: Binding(
             get: { appState.settings.settings.menuBarEnabled },
-            set: { appState.settings.settings.menuBarEnabled = $0 }
+            // Zapis tylko przy prawdziwej zmianie: SwiftUI woła ten setter przy każdym
+            // odświeżeniu sceny, a każdy zapis odświeża ją znowu → nieskończona pętla
+            // i przepełnienie stosu przy starcie (1.3.1 na macOS 27).
+            set: { newValue in
+                guard appState.settings.settings.menuBarEnabled != newValue else { return }
+                appState.settings.settings.menuBarEnabled = newValue
+            }
         )) {
             MenuBarView()
                 .environment(appState)
