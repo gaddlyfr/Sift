@@ -22,6 +22,8 @@ final class AppState {
     let privacy: PrivacyViewModel
     let appUpdates: AppUpdatesViewModel
     let background: BackgroundService
+    /// Własne aktualizacje Sift (GitHub) — instalują się same, gdy Sift niczego nie skanuje ani nie czyści.
+    let updates = UpdateChecker(repository: "Sift")
 
     private let permissions: PermissionChecking
 
@@ -55,6 +57,12 @@ final class AppState {
             NSApp.activate(ignoringOtherApps: true)
         }
         self.background.start()
+        updates.canRestartNow = { [weak self] in
+            guard let self else { return false }
+            return !self.smartScan.isBusy && !self.largeFiles.isScanning && !self.duplicates.isScanning
+                && !self.projects.isScanning && !self.diskMap.isScanning && !self.background.isQuickCleaning
+        }
+        if !LegacyMigration.isRunningTests { updates.startAutomaticChecks() }
     }
 
     /// Uruchamia Smart Scan z przycisku „Optymalizuj”.

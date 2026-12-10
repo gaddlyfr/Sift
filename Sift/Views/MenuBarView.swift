@@ -20,6 +20,7 @@ struct MenuBarView: View {
                     .foregroundStyle(Theme.Colors.textSecondary)
             }
 
+            UpdateBanner(checker: appState.updates)
             meter(title: "Dysk", symbol: "internaldrive",
                   value: String(localized: "\(snapshot.diskAvailable.formattedBytes) wolne"),
                   fraction: snapshot.diskFraction,

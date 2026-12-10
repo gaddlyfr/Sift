@@ -10,6 +10,7 @@ struct DashboardView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Spacing.xl) {
                 ScreenHeader("Pulpit", subtitle: "Stan Twojego Maca na żywo")
+                UpdateBanner(checker: appState.updates)
 
                 VStack(spacing: Theme.Spacing.l) {
                     OptimizeButton {

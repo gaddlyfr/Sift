@@ -14,6 +14,9 @@ enum Theme {
         static let success = Color(hex: 0x30D158)
         static let warning = Color(hex: 0xFFD60A)
         static let error = Color(hex: 0xFF453A)
+        /// Aliasy używane przez wspólny kod aktualizacji (Updates/*).
+        static let accent = accentStart
+        static let accentLight = Color(hex: 0xB79CFF)
     }
 
     static let accentGradient = LinearGradient(

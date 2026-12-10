@@ -155,7 +155,7 @@ Usuń też wpis Sift z **Ustawienia systemowe → Prywatność i ochrona → Pe�
 - Zawsze pokazywane jest podsumowanie przed usunięciem czegokolwiek. Elementy ryzykowne (stare pobrane pliki, nieużywane aplikacje, archiwa Xcode, cache uruchomionych aplikacji) są domyślnie odznaczone.
 - Skanery nie podążają za symlinkami. Błędy uprawnień są pomijane i raportowane.
 - Operacje administracyjne (Konserwacja) używają `NSAppleScript` z `do shell script … with administrator privileges` — hasło wpisujesz w systemowym oknie, Sift go nie widzi i nie przechowuje.
-- Brak telemetrii. Połączenia sieciowe tylko po włączeniu sprawdzania aktualizacji aplikacji (pobierane są wyłącznie informacje o wersjach).
+- Brak telemetrii. Sieć: własne aktualizacje Sift z GitHuba (instalują się same, gdy Sift niczego nie skanuje; można wyłączyć) oraz — po włączeniu — sprawdzanie wersji innych aplikacji.
 
 ## Dane lokalne
 

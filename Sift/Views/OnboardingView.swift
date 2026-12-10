@@ -33,7 +33,7 @@ struct OnboardingView: View {
                     .font(.largeTitle.weight(.bold))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Theme.Colors.textPrimary)
-                Text("Bez tego uprawnienia nie można przeskanować cache, logów ani pozostałości po aplikacjach w ~/Library. Sift działa wyłącznie lokalnie — nie łączy się z internetem.")
+                Text("Bez tego uprawnienia nie można przeskanować cache, logów ani pozostałości po aplikacjach w ~/Library. Sift działa lokalnie i bez telemetrii — Twoje pliki nigdzie nie są wysyłane.")
                     .font(.body)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Theme.Colors.textSecondary)

@@ -165,6 +165,10 @@ struct SettingsView: View {
 
                     historyCard
 
+                    settingsCard("Aktualizacje Sift", symbol: "arrow.down.circle") {
+                        UpdateSettingsSection(checker: appState.updates)
+                    }
+
                     settingsCard("Uprawnienia i prywatność", symbol: "lock.shield") {
                         HStack {
                             Label(
@@ -177,8 +181,8 @@ struct SettingsView: View {
                                 .buttonStyle(.secondary)
                         }
                         Text(store.settings.appUpdatesEnabled
-                             ? "Sift działa lokalnie i bez telemetrii. Łączy się z internetem tylko, żeby sprawdzić wersje aplikacji (możesz to wyłączyć wyżej)."
-                             : "Sift działa w pełni lokalnie: bez telemetrii i bez połączeń z internetem.")
+                             ? "Sift działa lokalnie i bez telemetrii. Z internetem łączy się tylko, żeby sprawdzić wersje aplikacji i własne aktualizacje (oba możesz wyłączyć)."
+                             : "Sift działa lokalnie i bez telemetrii. Z internetem łączy się tylko, żeby sprawdzić własne aktualizacje na GitHubie (możesz to wyłączyć).")
                             .font(.callout)
                             .foregroundStyle(Theme.Colors.textSecondary)
                     }

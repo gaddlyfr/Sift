@@ -275,6 +275,16 @@
         }
       }
     },
+    "Aktualizacje Sift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sift updates"
+          }
+        }
+      }
+    },
     "Aktualizacje aplikacji": {
       "localizations": {
         "en": {
@@ -485,7 +495,18 @@
         }
       }
     },
+    "Bez tego uprawnienia nie można przeskanować cache, logów ani pozostałości po aplikacjach w ~/Library. Sift działa lokalnie i bez telemetrii — Twoje pliki nigdzie nie są wysyłane.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without this permission caches, logs and app leftovers in ~/Library can't be scanned. Sift works locally with no telemetry — your files are never sent anywhere."
+          }
+        }
+      }
+    },
     "Bez tego uprawnienia nie można przeskanować cache, logów ani pozostałości po aplikacjach w ~/Library. Sift działa wyłącznie lokalnie — nie łączy się z internetem.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -965,6 +986,26 @@
         }
       }
     },
+    "Dostępna nowa wersja: %@ (masz %@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New version available: %1$@ (you have %2$@)."
+          }
+        }
+      }
+    },
+    "Dostępna wersja %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ available"
+          }
+        }
+      }
+    },
     "Dostępne aktualizacje: %lld": {
       "localizations": {
         "en": {
@@ -1325,6 +1366,26 @@
         }
       }
     },
+    "Instalowanie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installing…"
+          }
+        }
+      }
+    },
+    "Instaluj aktualizacje samodzielnie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install updates automatically"
+          }
+        }
+      }
+    },
     "Jedno kliknięcie przeskanuje system. Nic nie zostanie usunięte bez Twojego potwierdzenia.": {
       "localizations": {
         "en": {
@@ -1531,6 +1592,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disk usage map"
+          }
+        }
+      }
+    },
+    "Masz najnowszą wersję (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're up to date (%@)."
           }
         }
       }
@@ -1755,12 +1826,32 @@
         }
       }
     },
+    "Nie udało się podmienić aplikacji: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't replace the app: %@"
+          }
+        }
+      }
+    },
     "Nie udało się przygotować skryptu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't prepare the script."
+          }
+        }
+      }
+    },
+    "Nie udało się sprawdzić aktualizacji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check for updates."
           }
         }
       }
@@ -1921,6 +2012,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unknown error"
+          }
+        }
+      }
+    },
+    "Nowa wersja pobiera się w tle, a aplikacja uruchamia się ponownie na sekundę — nic nie musisz klikać. Sprawdzanie łączy się tylko z publicznym API GitHuba; stara wersja trafia do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The new version downloads in the background and the app restarts for a second — nothing to click. Checking only connects to GitHub's public API; the old version goes to the Trash."
           }
         }
       }
@@ -2317,6 +2418,36 @@
         }
       }
     },
+    "Paczka ma inną wersję (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package has a different version (%@)."
+          }
+        }
+      }
+    },
+    "Paczka nie pochodzi z GitHuba.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package isn't from GitHub."
+          }
+        }
+      }
+    },
+    "Paczka zawiera inną aplikację (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package contains a different app (%@)."
+          }
+        }
+      }
+    },
     "Pamięć": {
       "localizations": {
         "en": {
@@ -2457,12 +2588,52 @@
         }
       }
     },
+    "Pobieranie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading…"
+          }
+        }
+      }
+    },
     "Pobierz": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Download"
+          }
+        }
+      }
+    },
+    "Pobierz %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download %@"
+          }
+        }
+      }
+    },
+    "Pobierze nową wersję, podmieni aplikację i uruchomi ją ponownie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads the new version, replaces the app and relaunches it"
+          }
+        }
+      }
+    },
+    "Podpis aplikacji w paczce jest nieprawidłowy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app signature in the package is invalid."
           }
         }
       }
@@ -2625,6 +2796,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The items below will be %@. Deselect leftovers you want to keep."
+          }
+        }
+      }
+    },
+    "Ponowne uruchamianie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaunching…"
           }
         }
       }
@@ -3225,7 +3406,28 @@
         }
       }
     },
+    "Sift działa lokalnie i bez telemetrii. Z internetem łączy się tylko, żeby sprawdzić wersje aplikacji i własne aktualizacje (oba możesz wyłączyć).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sift works locally with no telemetry. It only connects to the internet to check app versions and its own updates (you can turn both off)."
+          }
+        }
+      }
+    },
+    "Sift działa lokalnie i bez telemetrii. Z internetem łączy się tylko, żeby sprawdzić własne aktualizacje na GitHubie (możesz to wyłączyć).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sift works locally with no telemetry. It only connects to the internet to check for its own updates on GitHub (you can turn that off)."
+          }
+        }
+      }
+    },
     "Sift działa lokalnie i bez telemetrii. Łączy się z internetem tylko, żeby sprawdzić wersje aplikacji (możesz to wyłączyć wyżej).": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -3236,6 +3438,7 @@
       }
     },
     "Sift działa w pełni lokalnie: bez telemetrii i bez połączeń z internetem.": {
+      "extractionState": "stale",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -3335,6 +3538,16 @@
         }
       }
     },
+    "Sprawdzaj aktualizacje automatycznie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates automatically"
+          }
+        }
+      }
+    },
     "Sprawdzaj aktualizacje innych aplikacji (łączy się z internetem)": {
       "localizations": {
         "en": {
@@ -3365,6 +3578,26 @@
         }
       }
     },
+    "Sprawdzanie łączy się tylko z publicznym API GitHuba. Aktualizacja instaluje się po kliknięciu „Zainstaluj” — stara wersja trafia do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking only connects to GitHub's public API. An update installs when you click “Install” — the old version goes to the Trash."
+          }
+        }
+      }
+    },
+    "Sprawdzanie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifying…"
+          }
+        }
+      }
+    },
     "Sprawdzono %@": {
       "localizations": {
         "en": {
@@ -3391,6 +3624,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check again"
+          }
+        }
+      }
+    },
+    "Sprawdź teraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check now"
           }
         }
       }
@@ -3969,6 +4212,16 @@
         }
       }
     },
+    "W paczce nie ma aplikacji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The package contains no app."
+          }
+        }
+      }
+    },
     "W sekcji „Pełny dostęp do dysku” włącz przełącznik przy Sift (lub dodaj aplikację przyciskiem „+”).": {
       "localizations": {
         "en": {
@@ -4015,6 +4268,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading…"
+          }
+        }
+      }
+    },
+    "Wersja %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
           }
         }
       }
@@ -4319,6 +4582,26 @@
         }
       }
     },
+    "Zainstaluj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install"
+          }
+        }
+      }
+    },
+    "Zainstaluj %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install %@"
+          }
+        }
+      }
+    },
     "Zajęte %@ z %@": {
       "localizations": {
         "en": {
@@ -4335,6 +4618,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quit"
+          }
+        }
+      }
+    },
+    "Zaktualizowano do wersji %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated to version %@"
           }
         }
       }
