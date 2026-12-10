@@ -120,7 +120,7 @@ final class SmartScanViewModel {
         // Odświeżamy listę uruchomionych aplikacji tuż przed usuwaniem.
         var guardian = safetyGuard ?? settings.makeSafetyGuard()
         guardian.runningBundleIDs = Set(SafetyGuard.currentRunningBundleIDs().map { $0.lowercased() })
-        let batches = categories.map { ($0.kind.safetyContext, $0.items.filter(\.isSelected)) }.filter { !$0.1.isEmpty }
+        let batches = categories.map { ($0.kind, $0.items.filter(\.isSelected)) }.filter { !$0.1.isEmpty }
         let totalCount = Double(batches.reduce(0) { $0 + $1.1.count })
         let trash = trash
 
@@ -128,13 +128,14 @@ final class SmartScanViewModel {
             var report = CleanupReport()
             report.movedToTrash = mode == .trash
             var done = 0.0
-            for (context, items) in batches {
+            for (kind, items) in batches {
                 let base = done
-                let partial = await trash.remove(items, mode: mode, safetyGuard: guardian, context: context) { [weak self] fraction in
+                var partial = await trash.remove(items, mode: mode, safetyGuard: guardian, context: kind.safetyContext) { [weak self] fraction in
                     Task { @MainActor in
                         self?.progress = (base + fraction * Double(items.count)) / max(totalCount, 1)
                     }
                 }
+                partial.byCategory[kind.rawValue, default: 0] += partial.freedBytes
                 report.merge(partial)
                 done += Double(items.count)
             }

@@ -306,6 +306,18 @@ PLURALS = {
         {"one": "…oraz %lld kolejny element", "few": "…oraz %lld kolejne elementy", "many": "…oraz %lld kolejnych elementów", "other": "…oraz %lld kolejnego elementu"},
         {"one": "…and %lld more item", "other": "…and %lld more items"},
     ),
+    "Przeszukano %lld folderów…": (
+        {"one": "Przeszukano %lld folder…", "few": "Przeszukano %lld foldery…", "many": "Przeszukano %lld folderów…", "other": "Przeszukano %lld folderu…"},
+        {"one": "Searched %lld folder…", "other": "Searched %lld folders…"},
+    ),
+    "Usunięto %lld plików": (
+        {"one": "Usunięto %lld plik", "few": "Usunięto %lld pliki", "many": "Usunięto %lld plików", "other": "Usunięto %lld pliku"},
+        {"one": "Removed %lld file", "other": "Removed %lld files"},
+    ),
+    "%lld razy": (
+        {"one": "%lld raz", "few": "%lld razy", "many": "%lld razy", "other": "%lld razy"},
+        {"one": "%lld time", "other": "%lld times"},
+    ),
 }
 
 # Klucze z kilkoma argumentami: liczba mnoga przez `substitutions` (tylko pierwszy argument się odmienia).
@@ -339,6 +351,10 @@ def substituted(template, forms):
 
 
 def main():
+    extra = os.path.join(ROOT, "scripts/translations_en.json")
+    if os.path.exists(extra):
+        with open(extra, encoding="utf-8") as handle:
+            EN.update(json.load(handle))
     files = glob.glob(STRINGSDATA)
     if not files:
         sys.exit("Brak plików .stringsdata — najpierw zbuduj projekt (xcodebuild … build).")

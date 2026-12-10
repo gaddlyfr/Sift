@@ -16,6 +16,12 @@ final class AppState {
     let startupItems: StartupItemsViewModel
     let largeFiles: LargeFilesViewModel
     let maintenance: MaintenanceViewModel
+    let diskMap: DiskMapViewModel
+    let duplicates: DuplicatesViewModel
+    let projects: ProjectsViewModel
+    let privacy: PrivacyViewModel
+    let appUpdates: AppUpdatesViewModel
+    let background: BackgroundService
 
     private let permissions: PermissionChecking
 
@@ -38,6 +44,17 @@ final class AppState {
         self.startupItems = StartupItemsViewModel()
         self.largeFiles = LargeFilesViewModel(settings: settings) { history.record($0, source: .largeFiles) }
         self.maintenance = MaintenanceViewModel()
+        self.diskMap = DiskMapViewModel(settings: settings) { history.record($0, source: .diskMap) }
+        self.duplicates = DuplicatesViewModel(settings: settings) { history.record($0, source: .duplicates) }
+        self.projects = ProjectsViewModel(settings: settings) { history.record($0, source: .projects) }
+        self.privacy = PrivacyViewModel(settings: settings) { history.record($0, source: .privacy) }
+        self.appUpdates = AppUpdatesViewModel()
+        self.background = BackgroundService(settings: settings, history: history)
+        self.background.onOpenScan = { [weak self] in
+            self?.startSmartScan()
+            NSApp.activate(ignoringOtherApps: true)
+        }
+        self.background.start()
     }
 
     /// Uruchamia Smart Scan z przycisku „Optymalizuj”.

@@ -19,7 +19,7 @@ enum ShellRunner {
         }
     }
 
-    static func run(_ executable: String, _ arguments: [String]) async throws -> Output {
+    static func run(_ executable: String, _ arguments: [String], environment: [String: String]? = nil) async throws -> Output {
         guard FileManager.default.isExecutableFile(atPath: executable) else {
             throw RunError.missingExecutable(executable)
         }
@@ -27,6 +27,9 @@ enum ShellRunner {
             let process = Process()
             process.executableURL = URL(fileURLWithPath: executable)
             process.arguments = arguments
+            if let environment {
+                process.environment = ProcessInfo.processInfo.environment.merging(environment) { _, new in new }
+            }
             let stdout = Pipe()
             let stderr = Pipe()
             process.standardOutput = stdout

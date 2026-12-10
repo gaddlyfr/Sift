@@ -8,6 +8,7 @@ enum CleanupCategoryKind: String, CaseIterable, Codable, Sendable, Identifiable 
     case browserCaches
     case xcode
     case devTools
+    case androidDocker
     case trash
     case oldDownloads
     case unusedApps
@@ -22,6 +23,7 @@ enum CleanupCategoryKind: String, CaseIterable, Codable, Sendable, Identifiable 
         case .browserCaches: String(localized: "Cache przeglądarek")
         case .xcode: String(localized: "Xcode")
         case .devTools: String(localized: "Narzędzia deweloperskie")
+        case .androidDocker: String(localized: "Android, Gradle i Docker")
         case .trash: String(localized: "Kosz")
         case .oldDownloads: String(localized: "Stare pobrane pliki")
         case .unusedApps: String(localized: "Nieużywane aplikacje")
@@ -36,6 +38,7 @@ enum CleanupCategoryKind: String, CaseIterable, Codable, Sendable, Identifiable 
         case .browserCaches: String(localized: "Cache Safari, Chrome, Firefox, Arc, Edge i Brave. Historia i hasła pozostają nietknięte.")
         case .xcode: String(localized: "DerivedData, archiwa, niedostępne symulatory, cache SPM i CocoaPods.")
         case .devTools: String(localized: "Cache Homebrew, npm, pip i Yarn.")
+        case .androidDocker: String(localized: "Cache Gradle i Android Studio, emulatory Androida (do wyboru) oraz nieużywane dane Dockera.")
         case .trash: String(localized: "Elementy w Koszu — zostaną usunięte trwale.")
         case .oldDownloads: String(localized: "Pliki w Pobranych, nieużywane od dawna. Sprawdź przed usunięciem!")
         case .unusedApps: String(localized: "Aplikacje nieotwierane od dawna — tylko sugestie.")
@@ -50,6 +53,7 @@ enum CleanupCategoryKind: String, CaseIterable, Codable, Sendable, Identifiable 
         case .browserCaches: "globe"
         case .xcode: "hammer"
         case .devTools: "terminal"
+        case .androidDocker: "shippingbox.and.arrow.backward"
         case .trash: "trash"
         case .oldDownloads: "arrow.down.circle"
         case .unusedApps: "app.dashed"
@@ -85,6 +89,8 @@ struct CleanupItem: Identifiable, Hashable, Sendable {
     var action: CleanupAction = .remove
     var date: Date?
     var note: String?
+    /// Dodatkowe pliki usuwane razem z elementem (np. plik `.ini` emulatora Androida).
+    var extraURLs: [URL] = []
 }
 
 struct CleanupCategory: Identifiable, Sendable {
@@ -118,8 +124,11 @@ struct CleanupReport: Sendable, Codable, Equatable {
     var failures: [Failure] = []
     var movedToTrash = false
     var date = Date()
+    /// Zwolnione miejsce według kategorii (rawValue kategorii → bajty).
+    var byCategory: [String: Int64] = [:]
 
     mutating func merge(_ other: CleanupReport) {
+        byCategory.merge(other.byCategory, uniquingKeysWith: +)
         freedBytes += other.freedBytes
         removedCount += other.removedCount
         failures += other.failures

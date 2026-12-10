@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppState.self) private var appState
     @State private var confirmClearHistory = false
+    @State private var launchAtLogin = BackgroundService.launchAtLogin
 
     var body: some View {
         @Bindable var store = appState.settings
@@ -39,6 +40,85 @@ struct SettingsView: View {
                             step: 50,
                             unit: "MB"
                         )
+                    }
+
+                    settingsCard("Pasek menu i praca w tle", symbol: "menubar.rectangle") {
+                        Toggle("Ikona w pasku menu", isOn: $store.settings.menuBarEnabled)
+                        Toggle("Pokazuj wolne miejsce obok ikony", isOn: $store.settings.menuBarShowsFreeSpace)
+                            .disabled(!store.settings.menuBarEnabled)
+                        Toggle("Uruchamiaj przy logowaniu", isOn: Binding(
+                            get: { launchAtLogin },
+                            set: { BackgroundService.launchAtLogin = $0; launchAtLogin = BackgroundService.launchAtLogin }
+                        ))
+                        Toggle("Przy starcie pokazuj tylko ikonę w pasku menu", isOn: $store.settings.startInMenuBar)
+                            .disabled(!store.settings.menuBarEnabled)
+                        Text("Gdy ikona jest włączona, zamknięcie okna nie kończy Sift — dzięki temu działają ostrzeżenia i czyszczenie według harmonogramu.")
+                            .font(.caption)
+                            .foregroundStyle(Theme.Colors.textSecondary)
+                        Divider().overlay(Theme.Colors.border)
+                        StepperRow(
+                            title: "Ostrzeżenie o małej ilości miejsca",
+                            caption: "Powiadom, gdy wolnego miejsca jest mniej niż (0 = wyłączone):",
+                            value: $store.settings.lowSpaceWarningGB,
+                            range: 0...500,
+                            step: 5,
+                            unit: "GB"
+                        )
+                        Divider().overlay(Theme.Colors.border)
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Czyszczenie automatyczne").foregroundStyle(Theme.Colors.textPrimary)
+                                Text("Cache, logi, pliki tymczasowe i cache narzędzi — zawsze do Kosza.")
+                                    .font(.caption)
+                                    .foregroundStyle(Theme.Colors.textSecondary)
+                                if let last = store.settings.lastAutoClean, store.settings.autoClean != .off {
+                                    Text("Ostatnio: \(last.formatted(date: .abbreviated, time: .shortened))")
+                                        .font(.caption)
+                                        .foregroundStyle(Theme.Colors.textSecondary)
+                                }
+                            }
+                            Spacer()
+                            Picker("Czyszczenie automatyczne", selection: $store.settings.autoClean) {
+                                Text("Wyłączone").tag(AutoCleanInterval.off)
+                                Text("Codziennie").tag(AutoCleanInterval.daily)
+                                Text("Co tydzień").tag(AutoCleanInterval.weekly)
+                                Text("Co miesiąc").tag(AutoCleanInterval.monthly)
+                            }
+                            .labelsHidden()
+                            .frame(width: 160)
+                        }
+                    }
+                    .onChange(of: store.settings.autoClean) { _, newValue in
+                        if newValue != .off {
+                            // Pierwsze czyszczenie po pełnym okresie, nie od razu.
+                            if store.settings.lastAutoClean == nil { store.settings.lastAutoClean = Date() }
+                            appState.background.requestNotificationPermission()
+                        }
+                    }
+                    .onChange(of: store.settings.lowSpaceWarningGB) { old, new in
+                        if old == 0 && new > 0 { appState.background.requestNotificationPermission() }
+                    }
+
+                    settingsCard("Narzędzia", symbol: "wrench.adjustable") {
+                        StepperRow(
+                            title: "Duplikaty",
+                            caption: "Pomijaj pliki mniejsze niż:",
+                            value: $store.settings.duplicateMinSizeMB,
+                            range: 1...1000,
+                            step: 1,
+                            unit: "MB"
+                        )
+                        Divider().overlay(Theme.Colors.border)
+                        StepperRow(
+                            title: "Projekty",
+                            caption: "Zaznaczaj foldery w projektach nieruszanych dłużej niż:",
+                            value: $store.settings.projectAgeDays,
+                            range: 7...730,
+                            step: 7,
+                            unit: "dni"
+                        )
+                        Divider().overlay(Theme.Colors.border)
+                        Toggle("Sprawdzaj aktualizacje innych aplikacji (łączy się z internetem)", isOn: $store.settings.appUpdatesEnabled)
                     }
 
                     settingsCard("Usuwanie", symbol: "trash") {
@@ -96,7 +176,9 @@ struct SettingsView: View {
                             Button("Otwórz Ustawienia systemowe") { PermissionService.openFullDiskAccessSettings() }
                                 .buttonStyle(.secondary)
                         }
-                        Text("Sift działa w pełni lokalnie: bez telemetrii i bez połączeń z internetem.")
+                        Text(store.settings.appUpdatesEnabled
+                             ? "Sift działa lokalnie i bez telemetrii. Łączy się z internetem tylko, żeby sprawdzić wersje aplikacji (możesz to wyłączyć wyżej)."
+                             : "Sift działa w pełni lokalnie: bez telemetrii i bez połączeń z internetem.")
                             .font(.callout)
                             .foregroundStyle(Theme.Colors.textSecondary)
                     }

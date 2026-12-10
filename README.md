@@ -20,7 +20,15 @@ Kliknij **„Optymalizuj”** → Sift równolegle skanuje cache, logi, pliki ty
 | Sekcja | Co robi |
 |---|---|
 | **Pulpit** | Przycisk „Optymalizuj”, CPU, RAM (z presją pamięci), dysk, czas pracy, bateria, ostatnie czyszczenie — odświeżane co 2 s |
-| **Smart Scan** | Skan → podsumowanie (rozwijane kategorie, odznaczanie pojedynczych elementów) → czyszczenie → ekran sukcesu |
+| **Smart Scan** | Skan → podsumowanie (rozwijane kategorie, odznaczanie pojedynczych elementów) → czyszczenie → ekran sukcesu. Kategorie obejmują też Android, Gradle i Docker |
+| **Twój rok** | Roczne podsumowanie: zwolnione miejsce, najlepszy miesiąc, seria tygodni, kategorie; zapis jako obraz PNG |
+| **Mapa dysku** | Wykres słonecznikowy zajętości (katalog domowy, cały dysk lub wybrany folder), wchodzenie w głąb kliknięciem |
+| **Duplikaty** | Identyczne pliki (SHA-256), automatyczny wybór kopii do zostawienia; jedna kopia zawsze zostaje |
+| **Projekty** | `node_modules`, `venv`, `build`, `.build`, `target`, `Pods` i inne w starych projektach |
+| **Procesy** | Procesor, pamięć i wybudzenia (energia) Twoich procesów; zamykanie i wymuszanie zamknięcia |
+| **Prywatność** | Historia i ciasteczka przeglądarek, ostatnie pliki; lista uprawnień aplikacji (kamera, mikrofon, nagrywanie ekranu…) z odbieraniem |
+| **Aktualizacje** | Nowsze wersje aplikacji (Sparkle, Homebrew, GitHub) — tylko po włączeniu, bo łączy się z internetem |
+| **Pasek menu** | Wolne miejsce, RAM, „Szybkie czyszczenie”, ostrzeżenie o małej ilości miejsca, czyszczenie według harmonogramu |
 | **Czyszczenie** | Szczegółowa tabela kategorii z ostatniego skanu, sortowanie po rozmiarze/nazwie/dacie |
 | **Deinstalator** | Aplikacje z `/Applications` i `~/Applications` + pozostałości w 10 lokalizacjach `~/Library` |
 | **Elementy startowe** | LaunchAgents/LaunchDaemons; włączanie/wyłączanie agentów użytkownika; SMAppService |
@@ -147,7 +155,7 @@ Usuń też wpis Sift z **Ustawienia systemowe → Prywatność i ochrona → Pe�
 - Zawsze pokazywane jest podsumowanie przed usunięciem czegokolwiek. Elementy ryzykowne (stare pobrane pliki, nieużywane aplikacje, archiwa Xcode, cache uruchomionych aplikacji) są domyślnie odznaczone.
 - Skanery nie podążają za symlinkami. Błędy uprawnień są pomijane i raportowane.
 - Operacje administracyjne (Konserwacja) używają `NSAppleScript` z `do shell script … with administrator privileges` — hasło wpisujesz w systemowym oknie, Sift go nie widzi i nie przechowuje.
-- Brak telemetrii i połączeń sieciowych.
+- Brak telemetrii. Połączenia sieciowe tylko po włączeniu sprawdzania aktualizacji aplikacji (pobierane są wyłącznie informacje o wersjach).
 
 ## Dane lokalne
 

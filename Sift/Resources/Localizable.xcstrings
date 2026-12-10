@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "pl",
   "strings": {
+    "%@ wolne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ free"
+          }
+        }
+      }
+    },
     "%@ z %@": {
       "localizations": {
         "en": {
@@ -11,12 +21,52 @@
         }
       }
     },
+    "%@ · odtworzysz: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · restore with: %2$@"
+          }
+        }
+      }
+    },
+    "%@ → %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ → %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%lld": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld grup · do odzyskania %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld groups · %2$@ to reclaim"
           }
         }
       }
@@ -83,12 +133,84 @@
         }
       }
     },
+    "%lld projektów · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld projects · %2$@"
+          }
+        }
+      }
+    },
+    "%lld razy": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld time"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld times"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld razy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld razy"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld raz"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld razy"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld · %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "%lld × %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld × %2$@"
           }
         }
       }
@@ -143,6 +265,66 @@
         }
       }
     },
+    "Aktualizacje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        }
+      }
+    },
+    "Aktualizacje aplikacji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App updates"
+          }
+        }
+      }
+    },
+    "Aktualizacje w aplikacji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In-app updates"
+          }
+        }
+      }
+    },
+    "Aktualizuj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        }
+      }
+    },
+    "Aktualizuj wszystko z Homebrew": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update all with Homebrew"
+          }
+        }
+      }
+    },
+    "Android, Gradle i Docker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android, Gradle and Docker"
+          }
+        }
+      }
+    },
     "Anulowano przez użytkownika.": {
       "localizations": {
         "en": {
@@ -189,6 +371,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "The app is running"
+          }
+        }
+      }
+    },
+    "Aplikacja sama zaproponuje aktualizację po uruchomieniu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app will offer the update itself when launched"
+          }
+        }
+      }
+    },
+    "Aplikacja straci dostęp i przy następnej próbie zapyta o niego ponownie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app will lose access and ask for it again next time."
           }
         }
       }
@@ -263,6 +465,16 @@
         }
       }
     },
+    "Automatyzacja (sterowanie innymi aplikacjami)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automation (controlling other apps)"
+          }
+        }
+      }
+    },
     "Bateria": {
       "localizations": {
         "en": {
@@ -283,6 +495,16 @@
         }
       }
     },
+    "Bluetooth": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth"
+          }
+        }
+      }
+    },
     "Brak aplikacji": {
       "localizations": {
         "en": {
@@ -293,12 +515,32 @@
         }
       }
     },
+    "Brak danych o uprawnieniach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No permission data"
+          }
+        }
+      }
+    },
     "Brak danych o użyciu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No usage data"
+          }
+        }
+      }
+    },
+    "Brak duplikatów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No duplicates"
           }
         }
       }
@@ -353,12 +595,72 @@
         }
       }
     },
+    "Brak śladów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No traces"
+          }
+        }
+      }
+    },
+    "CMake / Python (build)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CMake / Python (build)"
+          }
+        }
+      }
+    },
+    "CPU %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU %@"
+          }
+        }
+      }
+    },
+    "Cache Gradle i Android Studio, emulatory Androida (do wyboru) oraz nieużywane dane Dockera.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gradle and Android Studio caches, Android emulators (optional) and unused Docker data."
+          }
+        }
+      }
+    },
+    "Cache Gradle projektu (.gradle)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project Gradle cache (.gradle)"
+          }
+        }
+      }
+    },
     "Cache Homebrew, npm, pip i Yarn.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Homebrew, npm, pip and Yarn caches."
+          }
+        }
+      }
+    },
+    "Cache Next.js / Turbo / Parcel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next.js / Turbo / Parcel cache"
           }
         }
       }
@@ -393,12 +695,72 @@
         }
       }
     },
+    "Cache, logi, pliki tymczasowe i cache narzędzi — do Kosza, bez pytania": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches, logs, temporary files and tool caches — to the Trash, without asking"
+          }
+        }
+      }
+    },
+    "Cache, logi, pliki tymczasowe i cache narzędzi — zawsze do Kosza.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches, logs, temporary files and tool caches — always to the Trash."
+          }
+        }
+      }
+    },
+    "Cały dysk (/)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole disk (/)"
+          }
+        }
+      }
+    },
     "Chroniona": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Protected"
+          }
+        }
+      }
+    },
+    "Ciasteczka (wylogowuje ze stron)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cookies (signs you out of websites)"
+          }
+        }
+      }
+    },
+    "Co miesiąc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly"
+          }
+        }
+      }
+    },
+    "Co obciąża procesor, pamięć i baterię — odświeżane co 2 sekundy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's using the CPU, memory and battery — refreshed every 2 seconds."
           }
         }
       }
@@ -423,6 +785,36 @@
         }
       }
     },
+    "Co tydzień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly"
+          }
+        }
+      }
+    },
+    "Co zajmowało najwięcej": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What took the most space"
+          }
+        }
+      }
+    },
+    "Codziennie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily"
+          }
+        }
+      }
+    },
     "Czas pracy": {
       "localizations": {
         "en": {
@@ -443,12 +835,32 @@
         }
       }
     },
+    "Czyszczenie automatyczne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic cleanup"
+          }
+        }
+      }
+    },
     "Czyszczenie…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cleaning…"
+          }
+        }
+      }
+    },
+    "Czyszczeń": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleanups"
           }
         }
       }
@@ -513,6 +925,26 @@
         }
       }
     },
+    "Do odczytu uprawnień Sift potrzebuje Pełnego dostępu do dysku.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sift needs Full Disk Access to read permissions."
+          }
+        }
+      }
+    },
+    "Docker: nieużywane obrazy, kontenery i cache": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker: unused images, containers and cache"
+          }
+        }
+      }
+    },
     "Dodaj aplikację…": {
       "localizations": {
         "en": {
@@ -533,12 +965,52 @@
         }
       }
     },
+    "Dostępne aktualizacje: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available updates: %lld"
+          }
+        }
+      }
+    },
+    "Dostępność (sterowanie komputerem)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility (controlling the computer)"
+          }
+        }
+      }
+    },
+    "Duplikaty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicates"
+          }
+        }
+      }
+    },
     "Duże pliki": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Large files"
+          }
+        }
+      }
+    },
+    "Dwuklik — wejdź do folderu · prawy przycisk — więcej opcji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-click — open folder · right-click — more options"
           }
         }
       }
@@ -633,12 +1105,122 @@
         }
       }
     },
+    "Emulator Androida: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android emulator: %@"
+          }
+        }
+      }
+    },
+    "Energia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energy"
+          }
+        }
+      }
+    },
+    "Energia = wybudzenia procesora na sekundę. Im więcej, tym szybciej rozładowuje się bateria. Widoczne są tylko Twoje procesy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energy = CPU wakeups per second. The more, the faster the battery drains. Only your processes are shown."
+          }
+        }
+      }
+    },
+    "Folder Biurko": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desktop folder"
+          }
+        }
+      }
+    },
+    "Folder Dokumenty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documents folder"
+          }
+        }
+      }
+    },
+    "Folder Pobrane": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads folder"
+          }
+        }
+      }
+    },
     "Foldery i pliki": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Folders and files"
+          }
+        }
+      }
+    },
+    "Foldery node_modules, venv, build i podobne — można je odtworzyć jednym poleceniem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "node_modules, venv, build and similar folders — they can be restored with a single command."
+          }
+        }
+      }
+    },
+    "Folderów: %lld (%@). Kod projektów zostaje — usuwane są tylko rzeczy do odtworzenia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders: %1$lld (%2$@). Your code stays — only restorable things are removed."
+          }
+        }
+      }
+    },
+    "Folder…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder…"
+          }
+        }
+      }
+    },
+    "GB": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GB"
+          }
+        }
+      }
+    },
+    "Gdy ikona jest włączona, zamknięcie okna nie kończy Sift — dzięki temu działają ostrzeżenia i czyszczenie według harmonogramu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the icon on, closing the window doesn't quit Sift — so warnings and scheduled cleanup keep working."
           }
         }
       }
@@ -693,6 +1275,46 @@
         }
       }
     },
+    "Historia przeglądania": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browsing history"
+          }
+        }
+      }
+    },
+    "Homebrew zgłosił błąd. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homebrew reported an error. %@"
+          }
+        }
+      }
+    },
+    "Identyczne pliki (porównanie zawartości) w %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identical files (content comparison) in %@."
+          }
+        }
+      }
+    },
+    "Ikona w pasku menu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu bar icon"
+          }
+        }
+      }
+    },
     "Inne": {
       "localizations": {
         "en": {
@@ -723,6 +1345,16 @@
         }
       }
     },
+    "Jeszcze nic w tym roku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet this year"
+          }
+        }
+      }
+    },
     "Jeszcze nie czyszczono": {
       "localizations": {
         "en": {
@@ -733,12 +1365,42 @@
         }
       }
     },
+    "Kalendarze": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendars"
+          }
+        }
+      }
+    },
+    "Kamera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        }
+      }
+    },
     "Katalog chroniony": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Protected folder"
+          }
+        }
+      }
+    },
+    "Katalog domowy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home folder"
           }
         }
       }
@@ -793,6 +1455,16 @@
         }
       }
     },
+    "Kontakty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contacts"
+          }
+        }
+      }
+    },
     "Kontynuuj z ograniczonym dostępem": {
       "localizations": {
         "en": {
@@ -843,12 +1515,82 @@
         }
       }
     },
+    "Mapa dysku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk map"
+          }
+        }
+      }
+    },
+    "Mapa zajętości dysku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk usage map"
+          }
+        }
+      }
+    },
+    "Maven (target)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maven (target)"
+          }
+        }
+      }
+    },
+    "Mało miejsca na dysku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low disk space"
+          }
+        }
+      }
+    },
+    "Miejsce na dysku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk space"
+          }
+        }
+      }
+    },
     "Miejsce zostanie odzyskane po opróżnieniu Kosza.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The space will be reclaimed when you empty the Trash."
+          }
+        }
+      }
+    },
+    "Miesiąc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
+    "Miesiąc po miesiącu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month by month"
           }
         }
       }
@@ -863,12 +1605,72 @@
         }
       }
     },
+    "Mikrofon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone"
+          }
+        }
+      }
+    },
+    "Miniatury Quick Look": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Look thumbnails"
+          }
+        }
+      }
+    },
+    "Monitorowanie klawiatury": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Input monitoring"
+          }
+        }
+      }
+    },
     "Na baterii": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "On battery"
+          }
+        }
+      }
+    },
+    "Nagrywanie ekranu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen recording"
+          }
+        }
+      }
+    },
+    "Najlepszy miesiąc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best month"
+          }
+        }
+      }
+    },
+    "Największe jednorazowo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biggest single cleanup"
           }
         }
       }
@@ -923,12 +1725,52 @@
         }
       }
     },
+    "Nic do odchudzenia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to slim down"
+          }
+        }
+      }
+    },
+    "Nic do sprzątnięcia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to clean"
+          }
+        }
+      }
+    },
+    "Nie udało się odebrać uprawnienia — zrób to w Ustawieniach systemowych.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't revoke the permission — do it in System Settings."
+          }
+        }
+      }
+    },
     "Nie udało się przygotować skryptu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't prepare the script."
+          }
+        }
+      }
+    },
+    "Nie udało się zamknąć: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't quit: %@"
           }
         }
       }
@@ -953,12 +1795,52 @@
         }
       }
     },
+    "Nie znaleziono folderów zależności ani wyników budowania.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No dependency or build folders found."
+          }
+        }
+      }
+    },
+    "Nie znaleziono historii ani ciasteczek do usunięcia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No history or cookies to remove."
+          }
+        }
+      }
+    },
+    "Nie znaleziono identycznych plików powyżej %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No identical files above %@ found."
+          }
+        }
+      }
+    },
     "Nie znaleziono niczego do usunięcia.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Nothing to remove was found."
+          }
+        }
+      }
+    },
+    "Nie znaleziono nowszych wersji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No newer versions found."
           }
         }
       }
@@ -1043,6 +1925,16 @@
         }
       }
     },
+    "Nowsze wersje programów: Sparkle, Homebrew i GitHub.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newer versions of your apps: Sparkle, Homebrew and GitHub."
+          }
+        }
+      }
+    },
     "OK": {
       "localizations": {
         "en": {
@@ -1073,12 +1965,52 @@
         }
       }
     },
+    "Odbierz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke"
+          }
+        }
+      }
+    },
     "Odbuduj bazę Launch Services": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Rebuild Launch Services database"
+          }
+        }
+      }
+    },
+    "Odchudź stare projekty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slim down old projects"
+          }
+        }
+      }
+    },
+    "Odebrano uprawnienie: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission revoked: %@"
+          }
+        }
+      }
+    },
+    "Odebrać uprawnienie?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke permission?"
           }
         }
       }
@@ -1265,12 +2197,32 @@
         }
       }
     },
+    "Ostatnio używane pliki i aplikacje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent files and apps"
+          }
+        }
+      }
+    },
     "Ostatnio: %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Last: %@"
+          }
+        }
+      }
+    },
+    "Ostrzeżenie o małej ilości miejsca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low disk space warning"
           }
         }
       }
@@ -1295,6 +2247,16 @@
         }
       }
     },
+    "Otwórz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
     "Otwórz Elementy logowania": {
       "localizations": {
         "en": {
@@ -1315,6 +2277,16 @@
         }
       }
     },
+    "Otwórz Sift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Sift"
+          }
+        }
+      }
+    },
     "Otwórz Ustawienia systemowe": {
       "localizations": {
         "en": {
@@ -1325,12 +2297,62 @@
         }
       }
     },
+    "Otwórz w Ustawieniach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Settings"
+          }
+        }
+      }
+    },
+    "PID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PID"
+          }
+        }
+      }
+    },
+    "Pamięć": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory"
+          }
+        }
+      }
+    },
     "Pamięć RAM": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Memory"
+          }
+        }
+      }
+    },
+    "Pasek menu i praca w tle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu bar and background"
+          }
+        }
+      }
+    },
+    "Pełny dostęp do dysku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Disk Access"
           }
         }
       }
@@ -1361,6 +2383,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Files to move to the Trash: %1$lld (%2$@). You can restore them from there."
+          }
+        }
+      }
+    },
+    "Pliki do przeniesienia do Kosza: %lld (%@). W każdej grupie zostanie co najmniej jedna kopia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files to move to the Trash: %1$lld (%2$@). At least one copy stays in each group."
           }
         }
       }
@@ -1425,6 +2457,36 @@
         }
       }
     },
+    "Pobierz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "Podsumowanie wszystkiego, co udało się posprzątać.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A summary of everything you cleaned up."
+          }
+        }
+      }
+    },
+    "Podział na kategorie pojawi się po kolejnych czyszczeniach Smart Scan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The category breakdown will appear after your next Smart Scan cleanups."
+          }
+        }
+      }
+    },
     "Podłączona do zasilania": {
       "localizations": {
         "en": {
@@ -1441,6 +2503,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show files larger than:"
+          }
+        }
+      }
+    },
+    "Pokazuj wolne miejsce obok ikony": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show free space next to the icon"
           }
         }
       }
@@ -1481,6 +2553,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Helps when websites don't load after a DNS or network change."
+          }
+        }
+      }
+    },
+    "Pomijaj pliki mniejsze niż:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip files smaller than:"
           }
         }
       }
@@ -1547,12 +2629,42 @@
         }
       }
     },
+    "Porównywanie zawartości: %lld z %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparing contents: %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Powiadom, gdy wolnego miejsca jest mniej niż (0 = wyłączone):": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notify when free space drops below (0 = off):"
+          }
+        }
+      }
+    },
     "Poza dozwolonym obszarem": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Outside the allowed area"
+          }
+        }
+      }
+    },
+    "Pozostałe (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other (%lld)"
           }
         }
       }
@@ -1597,6 +2709,16 @@
         }
       }
     },
+    "Procesy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processes"
+          }
+        }
+      }
+    },
     "Progi": {
       "localizations": {
         "en": {
@@ -1613,6 +2735,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Programs launched automatically at login and system startup."
+          }
+        }
+      }
+    },
+    "Projekty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projects"
+          }
+        }
+      }
+    },
+    "Prywatność": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
           }
         }
       }
@@ -1729,6 +2871,16 @@
         }
       }
     },
+    "Przeniesiono do Kosza: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved to the Trash: %@"
+          }
+        }
+      }
+    },
     "Przenieś do Kosza": {
       "localizations": {
         "en": {
@@ -1739,12 +2891,32 @@
         }
       }
     },
+    "Przenieś do Kosza…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Trash…"
+          }
+        }
+      }
+    },
     "Przenieść do Kosza?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Move to Trash?"
+          }
+        }
+      }
+    },
+    "Przenieść duplikaty do Kosza?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move duplicates to the Trash?"
           }
         }
       }
@@ -1821,12 +2993,74 @@
         }
       }
     },
+    "Przeskanuj folder, aby zobaczyć wykres tego, co zajmuje najwięcej miejsca.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan a folder to see a chart of what takes up the most space."
+          }
+        }
+      }
+    },
     "Przeskanuj katalog domowy, aby znaleźć wideo, archiwa i obrazy dysków zajmujące najwięcej miejsca.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Scan your home folder to find the videos, archives and disk images taking up the most space."
+          }
+        }
+      }
+    },
+    "Przeszukano %lld folderów…": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Searched %lld folder…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Searched %lld folders…"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przeszukano %lld foldery…"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przeszukano %lld folderów…"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przeszukano %lld folder…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Przeszukano %lld folderu…"
+                }
+              }
+            }
           }
         }
       }
@@ -1841,6 +3075,16 @@
         }
       }
     },
+    "Przy starcie pokazuj tylko ikonę w pasku menu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with only the menu bar icon"
+          }
+        }
+      }
+    },
     "Przygotowywanie skanowania…": {
       "localizations": {
         "en": {
@@ -1851,12 +3095,42 @@
         }
       }
     },
+    "Przypomnienia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        }
+      }
+    },
     "Pulpit": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Dashboard"
+          }
+        }
+      }
+    },
+    "Razem: %@ CPU · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total: %1$@ CPU · %2$@"
+          }
+        }
+      }
+    },
+    "Rok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
           }
         }
       }
@@ -1881,6 +3155,16 @@
         }
       }
     },
+    "Rozpoznawanie mowy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition"
+          }
+        }
+      }
+    },
     "Rozważ ponowne uruchomienie": {
       "localizations": {
         "en": {
@@ -1901,12 +3185,52 @@
         }
       }
     },
+    "Rust (target)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rust (target)"
+          }
+        }
+      }
+    },
+    "Seria tygodni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week streak"
+          }
+        }
+      }
+    },
     "Sift": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sift"
+          }
+        }
+      }
+    },
+    "Sift domyślnie nie łączy się z internetem. Po włączeniu pobierze tylko informacje o wersjach: kanały Sparkle aplikacji, listę Homebrew i wydania z GitHuba. Nic nie jest wysyłane.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By default Sift never connects to the internet. When enabled, it only downloads version information: app Sparkle feeds, the Homebrew list and GitHub releases. Nothing is sent."
+          }
+        }
+      }
+    },
+    "Sift działa lokalnie i bez telemetrii. Łączy się z internetem tylko, żeby sprawdzić wersje aplikacji (możesz to wyłączyć wyżej).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sift works locally with no telemetry. It only connects to the internet to check app versions (you can turn that off above)."
           }
         }
       }
@@ -1921,12 +3245,42 @@
         }
       }
     },
+    "Sift porówna zawartość plików (SHA-256), więc znajdzie kopie nawet o innych nazwach. Jedna kopia z każdej grupy zawsze zostaje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sift compares file contents (SHA-256), so it finds copies even with different names. One copy from each group always stays."
+          }
+        }
+      }
+    },
+    "Sift posprzątał Maca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sift cleaned up your Mac"
+          }
+        }
+      }
+    },
     "Sift potrzebuje pełnego dostępu do dysku": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sift needs Full Disk Access"
+          }
+        }
+      }
+    },
+    "Sift znajdzie zależności i wyniki budowania (npm, Python, Gradle, Swift, Rust, Maven, CocoaPods, .NET). Automatycznie zaznaczy te z projektów nieruszanych od %lld dni.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sift finds dependencies and build outputs (npm, Python, Gradle, Swift, Rust, Maven, CocoaPods, .NET). It automatically selects those from projects untouched for %lld days."
           }
         }
       }
@@ -1981,6 +3335,46 @@
         }
       }
     },
+    "Sprawdzaj aktualizacje innych aplikacji (łączy się z internetem)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check other apps for updates (connects to the internet)"
+          }
+        }
+      }
+    },
+    "Sprawdzanie aktualizacji jest wyłączone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update checking is off"
+          }
+        }
+      }
+    },
+    "Sprawdzanie aplikacji…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking apps…"
+          }
+        }
+      }
+    },
+    "Sprawdzono %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked %@"
+          }
+        }
+      }
+    },
     "Sprawdź": {
       "localizations": {
         "en": {
@@ -2021,12 +3415,52 @@
         }
       }
     },
+    "Sterowanie klawiaturą i myszą": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyboard and mouse control"
+          }
+        }
+      }
+    },
+    "Swift Package (.build)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swift Package (.build)"
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
     "Szczegóły wszystkich kategorii z ostatniego skanu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Details of all categories from the last scan."
+          }
+        }
+      }
+    },
+    "Szukaj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
           }
         }
       }
@@ -2051,12 +3485,62 @@
         }
       }
     },
+    "Szybkie czyszczenie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick clean"
+          }
+        }
+      }
+    },
+    "To tyle co": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's about"
+          }
+        }
+      }
+    },
     "Tryb usuwania": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Removal mode"
+          }
+        }
+      }
+    },
+    "Twój rok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your year"
+          }
+        }
+      }
+    },
+    "Twój rok z Sift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your year with Sift"
+          }
+        }
+      }
+    },
+    "Tych danych nie da się przywrócić. Po usunięciu ciasteczek zostaniesz wylogowany ze stron. Zakładki i hasła zostają.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This data can't be restored. Removing cookies signs you out of websites. Bookmarks and passwords stay."
           }
         }
       }
@@ -2081,12 +3565,42 @@
         }
       }
     },
+    "Tylko aplikacje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps only"
+          }
+        }
+      }
+    },
     "Tylko odczyt": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Read-only"
+          }
+        }
+      }
+    },
+    "Ulubione narzędzie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorite tool"
+          }
+        }
+      }
+    },
+    "Uprawnienia aplikacji": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App permissions"
           }
         }
       }
@@ -2107,6 +3621,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Sift at login"
+          }
+        }
+      }
+    },
+    "Uruchamiaj przy logowaniu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch at login"
           }
         }
       }
@@ -2181,6 +3705,16 @@
         }
       }
     },
+    "Usunięcie skasuje emulator razem z jego danymi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removing deletes the emulator together with its data"
+          }
+        }
+      }
+    },
     "Usunięto %lld elementów": {
       "localizations": {
         "en": {
@@ -2233,12 +3767,94 @@
         }
       }
     },
+    "Usunięto %lld plików": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Removed %lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Removed %lld files"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Usunięto %lld pliki"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Usunięto %lld plików"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Usunięto %lld plik"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Usunięto %lld pliku"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Usuniętych elementów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items removed"
+          }
+        }
+      }
+    },
     "Usunąć trwale?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete permanently?"
+          }
+        }
+      }
+    },
+    "Usunąć zaznaczone foldery?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove selected folders?"
+          }
+        }
+      }
+    },
+    "Usunąć zaznaczone ślady?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove selected traces?"
           }
         }
       }
@@ -2259,6 +3875,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removal"
+          }
+        }
+      }
+    },
+    "Usuń %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@"
           }
         }
       }
@@ -2293,6 +3919,16 @@
         }
       }
     },
+    "Usuń zaznaczone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove selected"
+          }
+        }
+      }
+    },
     "Usługi działające w tle z uprawnieniami systemu. Tylko do odczytu.": {
       "localizations": {
         "en": {
@@ -2319,6 +3955,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "CPU usage"
+          }
+        }
+      }
+    },
+    "W %@ roku zwolniłeś": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@ you freed up"
           }
         }
       }
@@ -2383,6 +4029,26 @@
         }
       }
     },
+    "Widok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        }
+      }
+    },
+    "Wolumeny zostają. Nieużywane obrazy trzeba będzie pobrać ponownie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumes stay. Unused images will need to be pulled again"
+          }
+        }
+      }
+    },
     "Wróć tutaj i kliknij „Sprawdź ponownie”. Jeśli system o to poprosi, uruchom Sift ponownie.": {
       "localizations": {
         "en": {
@@ -2393,12 +4059,42 @@
         }
       }
     },
+    "Wszystko aktualne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything is up to date"
+          }
+        }
+      }
+    },
     "Wszystko czyste": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "All clean"
+          }
+        }
+      }
+    },
+    "Wybierz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
+          }
+        }
+      }
+    },
+    "Wybierz folder…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose folder…"
           }
         }
       }
@@ -2493,12 +4189,62 @@
         }
       }
     },
+    "Wykres zajętości: %@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage chart: %1$@, %2$@"
+          }
+        }
+      }
+    },
     "Wymaga hasła administratora": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Requires administrator password"
+          }
+        }
+      }
+    },
+    "Wymusić zamknięcie?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Force quit?"
+          }
+        }
+      }
+    },
+    "Wymuś zamknięcie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Force quit"
+          }
+        }
+      }
+    },
+    "Wymuś zamknięcie %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Force quit %@"
+          }
+        }
+      }
+    },
+    "Wynik budowania Gradle (build)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gradle build output (build)"
           }
         }
       }
@@ -2513,6 +4259,16 @@
         }
       }
     },
+    "Wysłano polecenie zamknięcia: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit request sent: %@"
+          }
+        }
+      }
+    },
     "Wyłączenie agenta użytkownika zatrzymuje go teraz (`launchctl bootout`) i zapobiega uruchamianiu przy kolejnym logowaniu. Możesz go w każdej chwili włączyć ponownie — plik nie jest usuwany.": {
       "localizations": {
         "en": {
@@ -2523,12 +4279,32 @@
         }
       }
     },
+    "Wyłączone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
     "Włącz %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Enable %@"
+          }
+        }
+      }
+    },
+    "Włącz i sprawdź": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on and check"
           }
         }
       }
@@ -2553,6 +4329,26 @@
         }
       }
     },
+    "Zakończ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        }
+      }
+    },
+    "Zaktualizowano przez Homebrew.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated with Homebrew."
+          }
+        }
+      }
+    },
     "Zalecane. Usunięte elementy możesz przywrócić z Kosza.": {
       "localizations": {
         "en": {
@@ -2563,12 +4359,62 @@
         }
       }
     },
+    "Zamknij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
+          }
+        }
+      }
+    },
+    "Zamknij %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit %@"
+          }
+        }
+      }
+    },
+    "Zamknij %@, żeby usunąć": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit %@ to remove"
+          }
+        }
+      }
+    },
     "Zamknij aplikacje": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Quit apps"
+          }
+        }
+      }
+    },
+    "Zamknąć proces?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit process?"
+          }
+        }
+      }
+    },
+    "Zapisz jako obraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as image"
           }
         }
       }
@@ -2599,6 +4445,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select %@"
+          }
+        }
+      }
+    },
+    "Zaznacz automatycznie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select automatically"
+          }
+        }
+      }
+    },
+    "Zaznacz stare (> %lld dni)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select old (> %lld days)"
+          }
+        }
+      }
+    },
+    "Zaznaczaj foldery w projektach nieruszanych dłużej niż:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select folders in projects untouched for longer than:"
           }
         }
       }
@@ -2757,6 +4633,26 @@
         }
       }
     },
+    "Zdjęcia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "Znajdź duplikaty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find duplicates"
+          }
+        }
+      }
+    },
     "Znajdź duże pliki": {
       "localizations": {
         "en": {
@@ -2773,6 +4669,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Found %1$@ in %2$lld categories. Risky items are deselected by default."
+          }
+        }
+      }
+    },
+    "Zobacz, co zajmuje miejsce. Kliknij fragment, żeby wejść głębiej.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See what takes up space. Click a segment to dig deeper."
+          }
+        }
+      }
+    },
+    "Zostaw tylko tę kopię": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep only this copy"
+          }
+        }
+      }
+    },
+    "Zostało tylko %@. Kliknij, żeby przeskanować Maca.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only %@ left. Click to scan your Mac."
+          }
+        }
+      }
+    },
+    "Zrób pierwsze czyszczenie, a tutaj pojawi się Twoje podsumowanie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do your first cleanup and your summary will appear here."
           }
         }
       }
@@ -2827,12 +4763,42 @@
         }
       }
     },
+    "Zwolniono %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freed %@"
+          }
+        }
+      }
+    },
+    "Zwolniono %@. Pliki są w Koszu, gdybyś czegoś potrzebował.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freed %@. The files are in the Trash in case you need anything."
+          }
+        }
+      }
+    },
     "Zwolniono miejsce": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Space freed"
+          }
+        }
+      }
+    },
+    "czyszczeń": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cleanups"
           }
         }
       }
@@ -2847,12 +4813,52 @@
         }
       }
     },
+    "elementów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "items"
+          }
+        }
+      }
+    },
+    "filmów 4K": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K movies"
+          }
+        }
+      }
+    },
     "launchctl: %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "launchctl: %@"
+          }
+        }
+      }
+    },
+    "miejsca na dysku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of disk space"
+          }
+        }
+      }
+    },
+    "piosenek MP3": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MP3 songs"
           }
         }
       }
@@ -2873,6 +4879,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "moved to the Trash"
+          }
+        }
+      }
+    },
+    "tyg. z rzędu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "weeks in a row"
+          }
+        }
+      }
+    },
+    "tygodnie z rzędu ze sprzątaniem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "weeks in a row with cleanups"
           }
         }
       }
@@ -2917,6 +4943,36 @@
         }
       }
     },
+    "zdjęć z iPhone'a": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone photos"
+          }
+        }
+      }
+    },
+    "zmieniany %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "changed %@"
+          }
+        }
+      }
+    },
+    "zostaje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep"
+          }
+        }
+      }
+    },
     "~/%@": {
       "localizations": {
         "en": {
@@ -2943,6 +4999,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Total: %@"
+          }
+        }
+      }
+    },
+    "Ślady": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traces"
+          }
+        }
+      }
+    },
+    "Ślady w przeglądarkach i uprawnienia, które dałeś aplikacjom.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browser traces and the permissions you've given apps."
+          }
+        }
+      }
+    },
+    "Środowisko Pythona (venv)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Python environment (venv)"
+          }
+        }
+      }
+    },
+    "„%@” (%@) trafi do Kosza. Możesz go stamtąd przywrócić.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” (%2$@) will be moved to the Trash. You can restore it from there."
+          }
+        }
+      }
+    },
+    "„%@” dostanie prośbę o zamknięcie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” will be asked to quit."
+          }
+        }
+      }
+    },
+    "„%@” zostanie zamknięty natychmiast. Niezapisane zmiany przepadną.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” will be closed immediately. Unsaved changes will be lost."
           }
         }
       }
@@ -2995,6 +5111,26 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "≈ %@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "✦ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✦ %@"
           }
         }
       }

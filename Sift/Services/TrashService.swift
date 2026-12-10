@@ -64,6 +64,15 @@ struct TrashService: TrashServicing {
                     report.removedCount += 1
                 } catch {
                     report.failures.append(.init(path: item.url.path, reason: error.localizedDescription))
+                    continue
+                }
+                for extra in item.extraURLs where safetyGuard.isAllowed(extra, context: context)
+                    && fileManager.fileExists(atPath: extra.path) {
+                    if mode == .trash && item.action == .remove {
+                        try? fileManager.trashItem(at: extra, resultingItemURL: nil)
+                    } else {
+                        try? fileManager.removeItem(at: extra)
+                    }
                 }
             }
         }

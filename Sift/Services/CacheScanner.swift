@@ -135,6 +135,7 @@ struct CacheScanner: CacheScanning {
         case .browserCaches: items = scanBrowsers(options: options)
         case .xcode: items = scanXcode()
         case .devTools: items = scanDevTools()
+        case .androidDocker: items = scanAndroidAndDocker()
         case .trash: items = scanTrash()
         case .oldDownloads: items = scanOldDownloads(options: options)
         case .unusedApps: items = scanUnusedApps(options: options)

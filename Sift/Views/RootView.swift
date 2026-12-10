@@ -47,6 +47,20 @@ struct DetailView: View {
                 MaintenanceView()
             case .settings:
                 SettingsView()
+            case .report:
+                ReportView()
+            case .diskMap:
+                DiskMapView()
+            case .duplicates:
+                DuplicatesView()
+            case .projects:
+                ProjectsView()
+            case .processes:
+                ProcessesView()
+            case .privacy:
+                PrivacyView()
+            case .appUpdates:
+                AppUpdatesView()
             }
         }
         .id(section)

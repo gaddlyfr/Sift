@@ -40,7 +40,8 @@ final class HistoryStore {
             freedBytes: report.freedBytes,
             removedCount: report.removedCount,
             failedCount: report.failures.count,
-            movedToTrash: report.movedToTrash
+            movedToTrash: report.movedToTrash,
+            categories: report.byCategory.isEmpty ? nil : report.byCategory
         )
         entries.insert(entry, at: 0)
         if entries.count > maxEntries { entries.removeLast(entries.count - maxEntries) }
