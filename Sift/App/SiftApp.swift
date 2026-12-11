@@ -61,6 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if !LegacyMigration.isRunningTests { MoveToApplications.offerIfNeeded() }
         // „Startuj w pasku menu”: zamykamy okno główne zaraz po starcie.
         if Self.storedSettings.menuBarEnabled && Self.storedSettings.startInMenuBar && !LegacyMigration.isRunningTests {
             DispatchQueue.main.async {
