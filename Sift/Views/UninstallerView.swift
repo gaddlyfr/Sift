@@ -255,7 +255,7 @@ struct UninstallPlanSheet: View {
         }
         .padding(Theme.Spacing.xl)
         .frame(width: 680, height: 560)
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 560))
         .preferredColorScheme(.dark)
     }
 

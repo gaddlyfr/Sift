@@ -26,18 +26,9 @@ struct SidebarView: View {
         }
         .listStyle(.sidebar)
         .scrollContentBackground(.hidden)
-        .background(Theme.Colors.surface)
+        .background(Theme.Colors.surface.opacity(0.6))
         .safeAreaInset(edge: .top) {
-            HStack(spacing: Theme.Spacing.s) {
-                Image(systemName: "sparkles")
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(Theme.accentGradient)
-                    .accessibilityHidden(true)
-                Text("Sift")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Theme.Colors.textPrimary)
-                Spacer()
-            }
+            AppHeader("Sift", size: .compact)
             .padding(.horizontal, Theme.Spacing.l)
             .padding(.top, Theme.Spacing.xl)
             .padding(.bottom, Theme.Spacing.s)

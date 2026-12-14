@@ -106,7 +106,7 @@ struct CategoryRow: View {
             .onTapGesture(perform: onToggleExpanded)
 
             if isExpanded {
-                Divider().overlay(Theme.Colors.border).padding(.vertical, Theme.Spacing.m)
+                Hairline().padding(.vertical, Theme.Spacing.m)
                 LazyVStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                     ForEach(category.items.prefix(visibleItemLimit)) { item in
                         CleanupItemRow(item: item) { selected in onSetItem(item.id, selected) }

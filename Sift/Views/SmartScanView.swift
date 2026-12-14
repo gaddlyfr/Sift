@@ -30,7 +30,7 @@ struct SmartScanView: View {
         }
         .padding(Theme.Spacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 560))
         .animation(Theme.spring, value: viewModel.phase)
         .alert("Usunąć trwale?", isPresented: $confirmPermanent) {
             Button("Usuń trwale", role: .destructive) { viewModel.clean() }

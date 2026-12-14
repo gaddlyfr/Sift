@@ -51,7 +51,7 @@ struct ReportView: View {
             }
             .padding(Theme.Spacing.xl)
         }
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 560))
         .onAppear(perform: animate)
         .onChange(of: year) { _, _ in animate() }
     }

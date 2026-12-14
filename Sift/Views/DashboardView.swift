@@ -38,7 +38,7 @@ struct DashboardView: View {
             }
             .padding(Theme.Spacing.xl)
         }
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 560))
         .task { await viewModel.run() }
     }
 

@@ -22,7 +22,7 @@ struct SettingsView: View {
                             step: 7,
                             unit: "dni"
                         )
-                        Divider().overlay(Theme.Colors.border)
+                        Hairline()
                         StepperRow(
                             title: "Nieużywane aplikacje",
                             caption: "Aplikacje nieotwierane dłużej niż:",
@@ -31,7 +31,7 @@ struct SettingsView: View {
                             step: 7,
                             unit: "dni"
                         )
-                        Divider().overlay(Theme.Colors.border)
+                        Hairline()
                         StepperRow(
                             title: "Duże pliki",
                             caption: "Pokazuj pliki większe niż:",
@@ -55,7 +55,7 @@ struct SettingsView: View {
                         Text("Gdy ikona jest włączona, zamknięcie okna nie kończy Sift — dzięki temu działają ostrzeżenia i czyszczenie według harmonogramu.")
                             .font(.caption)
                             .foregroundStyle(Theme.Colors.textSecondary)
-                        Divider().overlay(Theme.Colors.border)
+                        Hairline()
                         StepperRow(
                             title: "Ostrzeżenie o małej ilości miejsca",
                             caption: "Powiadom, gdy wolnego miejsca jest mniej niż (0 = wyłączone):",
@@ -64,7 +64,7 @@ struct SettingsView: View {
                             step: 5,
                             unit: "GB"
                         )
-                        Divider().overlay(Theme.Colors.border)
+                        Hairline()
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Czyszczenie automatyczne").foregroundStyle(Theme.Colors.textPrimary)
@@ -108,7 +108,7 @@ struct SettingsView: View {
                             step: 1,
                             unit: "MB"
                         )
-                        Divider().overlay(Theme.Colors.border)
+                        Hairline()
                         StepperRow(
                             title: "Projekty",
                             caption: "Zaznaczaj foldery w projektach nieruszanych dłużej niż:",
@@ -117,7 +117,7 @@ struct SettingsView: View {
                             step: 7,
                             unit: "dni"
                         )
-                        Divider().overlay(Theme.Colors.border)
+                        Hairline()
                         Toggle("Sprawdzaj aktualizacje innych aplikacji (łączy się z internetem)", isOn: $store.settings.appUpdatesEnabled)
                     }
 
@@ -152,7 +152,7 @@ struct SettingsView: View {
                             onAdd: addExcludedPath,
                             onRemove: { path in store.settings.excludedPaths.removeAll { $0 == path } }
                         )
-                        Divider().overlay(Theme.Colors.border)
+                        Hairline()
                         ExclusionList(
                             title: "Aplikacje (bundle id)",
                             items: store.settings.excludedBundleIDs,
@@ -221,7 +221,7 @@ struct SettingsView: View {
             if !history.entries.isEmpty {
                 HistoryChartView(entries: history.entries)
                     .padding(.vertical, Theme.Spacing.s)
-                Divider().overlay(Theme.Colors.border)
+                Hairline()
             }
             if history.entries.isEmpty {
                 Text("Historia jest pusta.")

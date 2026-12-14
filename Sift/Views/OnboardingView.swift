@@ -81,7 +81,7 @@ struct OnboardingView: View {
         }
         .padding(Theme.Spacing.xxl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 560))
         .onAppear { withAnimation(Theme.spring.delay(0.1)) { appeared = true } }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             appState.refreshPermissions()

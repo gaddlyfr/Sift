@@ -21,7 +21,8 @@ struct RootView: View {
             DetailView(section: appState.selection ?? .dashboard)
                 .animation(.easeInOut(duration: 0.2), value: appState.selection)
         }
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 640))
+        .toggleStyle(.switchRow)
     }
 }
 
@@ -66,6 +67,6 @@ struct DetailView: View {
         .id(section)
         .transition(.opacity.combined(with: .scale(scale: 0.99)))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.Colors.background)
+        .background(AuroraBackground(radius: 560))
     }
 }

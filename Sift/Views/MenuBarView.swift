@@ -11,16 +11,12 @@ struct MenuBarView: View {
     var body: some View {
         let snapshot = service.snapshot
         VStack(alignment: .leading, spacing: Theme.Spacing.m) {
-            HStack {
-                Image(systemName: "sparkles").foregroundStyle(Theme.accentGradient)
-                Text("Sift").font(.headline).foregroundStyle(Theme.Colors.textPrimary)
-                Spacer()
-                Text("CPU \(snapshot.cpuUsage, format: .percent.precision(.fractionLength(0)))")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(Theme.Colors.textSecondary)
+            AppHeader("Sift", size: .compact) {
+                StatusPill(verbatim: "CPU \(snapshot.cpuUsage.formatted(.percent.precision(.fractionLength(0))))")
             }
 
             UpdateBanner(checker: appState.updates)
+            VStack(alignment: .leading, spacing: Theme.Spacing.m) {
             meter(title: "Dysk", symbol: "internaldrive",
                   value: String(localized: "\(snapshot.diskAvailable.formattedBytes) wolne"),
                   fraction: snapshot.diskFraction,
@@ -30,6 +26,8 @@ struct MenuBarView: View {
                   value: "\(Int64(snapshot.memoryUsed).formattedBytes) / \(Int64(snapshot.memoryTotal).formattedBytes)",
                   fraction: snapshot.memoryFraction,
                   tint: snapshot.memoryPressure == .normal ? nil : Theme.Colors.warning)
+            }
+            .panel(padding: 14, radius: 16)
 
             Button {
                 Task { await service.quickClean() }
@@ -43,9 +41,8 @@ struct MenuBarView: View {
                         Text("Szybkie czyszczenie")
                     }
                 }
-                .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.accent)
+            .buttonStyle(.glowWide)
             .disabled(service.isQuickCleaning)
             .help(Text("Cache, logi, pliki tymczasowe i cache narzędzi — do Kosza, bez pytania"))
 
@@ -56,22 +53,20 @@ struct MenuBarView: View {
                     .foregroundStyle(Theme.Colors.success)
             }
 
-            Divider().overlay(Theme.Colors.border)
-
-            HStack {
+            HStack(spacing: 6) {
                 Button("Otwórz Sift") { openMain(nil) }
-                Spacer()
                 Button("Smart Scan") { openMain(.smartScan) }
                 Spacer()
-                Button("Zakończ") { NSApp.terminate(nil) }
+                Button { NSApp.terminate(nil) } label: { Image(systemName: "power") }
+                    .buttonStyle(.circleIcon)
+                    .help(Text("Zakończ"))
+                    .accessibilityLabel(Text("Zakończ"))
             }
-            .buttonStyle(.plain)
-            .font(.callout)
-            .foregroundStyle(Theme.Colors.textSecondary)
+            .buttonStyle(.subtle)
         }
         .padding(Theme.Spacing.l)
         .frame(width: 300)
-        .background(Theme.Colors.surface)
+        .background(AuroraBackground(radius: 260))
     }
 
     private func meter(title: LocalizedStringKey, symbol: String, value: String, fraction: Double, tint: Color?) -> some View {

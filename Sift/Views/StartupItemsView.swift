@@ -111,7 +111,7 @@ struct StartupItemsView: View {
                             Task { await viewModel.setEnabled(enabled, for: item) }
                         }
                         if item.id != items.last?.id {
-                            Divider().overlay(Theme.Colors.border)
+                            Hairline()
                         }
                     }
                 }
