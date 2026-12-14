@@ -2,7 +2,7 @@ import SwiftUI
 
 // MARK: - Karta
 
-/// Karta z zaokrągleniem 16 pt, obramowaniem 1 px i poświatą akcentu przy hover.
+/// Karta = panel „ze szkła” z DesignKit; przy hover krawędź rozjaśnia się gradientem akcentu.
 struct CardModifier: ViewModifier {
     var elevated: Bool
     var hoverGlow: Bool
@@ -12,24 +12,16 @@ struct CardModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .padding(padding)
+            .panel(padding: padding, radius: Theme.Radius.card)
             .background(
                 RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                    .fill(elevated ? Theme.Colors.elevated : Theme.Colors.surface)
+                    .fill(elevated ? Color.white.opacity(0.04) : .clear)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-                    .strokeBorder(
-                        isHovered && hoverGlow
-                            ? AnyShapeStyle(Theme.accentGradient.opacity(0.7))
-                            : AnyShapeStyle(Theme.Colors.border),
-                        lineWidth: 1
-                    )
+                    .strokeBorder(Theme.accentGradient.opacity(isHovered && hoverGlow ? 0.6 : 0), lineWidth: 1)
             )
-            .shadow(
-                color: Theme.Colors.accentStart.opacity(isHovered && hoverGlow ? 0.25 : 0),
-                radius: 14
-            )
+            .shadow(color: Theme.Colors.accentStart.opacity(isHovered && hoverGlow ? 0.18 : 0), radius: 16)
             .onHover { hovering in
                 guard hoverGlow else { return }
                 withAnimation(.easeOut(duration: 0.18)) { isHovered = hovering }
@@ -45,39 +37,19 @@ extension View {
 
 // MARK: - Przyciski
 
-/// Główny przycisk z gradientem akcentu.
+/// Główny przycisk — ten sam co `.glow` z DesignKit (gradient Sift: fiolet → niebieski).
 struct AccentButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.body.weight(.semibold))
-            .foregroundStyle(.white)
-            .padding(.horizontal, Theme.Spacing.l)
-            .padding(.vertical, Theme.Spacing.s + 2)
-            .background(Capsule().fill(Theme.accentGradient))
-            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.4)
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
-            .contentShape(Capsule())
+        GlowButtonStyle().makeBody(configuration: configuration)
     }
 }
 
-/// Drugorzędny przycisk na ciemnej powierzchni.
+/// Drugorzędny przycisk — ten sam co `.subtle` z DesignKit.
 struct SecondaryButtonStyle: ButtonStyle {
     var tint: Color = Theme.Colors.textPrimary
-    @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.body.weight(.medium))
-            .foregroundStyle(tint)
-            .padding(.horizontal, Theme.Spacing.m + 2)
-            .padding(.vertical, Theme.Spacing.s)
-            .background(Capsule().fill(Theme.Colors.elevated))
-            .overlay(Capsule().strokeBorder(Theme.Colors.border, lineWidth: 1))
-            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.4)
-            .contentShape(Capsule())
+        SubtleButtonStyle(tint: tint).makeBody(configuration: configuration)
     }
 }
 
@@ -129,7 +101,8 @@ struct ScreenHeader<Trailing: View>: View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: Theme.Spacing.xs) {
                 Text(title)
-                    .font(.largeTitle.weight(.bold))
+                    .font(.system(size: 28, weight: .bold))
+                    .tracking(-0.5)
                     .foregroundStyle(Theme.Colors.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle {
@@ -180,6 +153,6 @@ struct ScreenContainer<Content: View>: View {
         content
             .padding(Theme.Spacing.xl)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(Theme.Colors.background)
+            .background(AuroraBackground(radius: 560))
     }
 }
