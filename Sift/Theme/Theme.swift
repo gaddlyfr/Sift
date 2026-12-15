@@ -1,34 +1,41 @@
 import SwiftUI
+import GaddlyUI
 
 /// Centralna paleta, odstępy i animacje aplikacji (czarny motyw).
 enum Theme {
     enum Colors {
+        static var palette: AppAccent { AccentStore.shared.accent(for: "com.local.sift") }
+        static var onAccent: Color { palette.ink }
         static let background = Color(hex: 0x000000)
         static let surface = Color(hex: 0x0E0E10)
         static let elevated = Color(hex: 0x16161A)
         static let border = Color(hex: 0x232328)
         static let textPrimary = Color(hex: 0xF5F5F7)
         static let textSecondary = Color(hex: 0x8E8E93)
-        static let accentStart = Color(hex: 0x7C5CFF)
-        static let accentEnd = Color(hex: 0x3D8BFF)
+        static var accentStart: Color { palette == .violet ? Color(hex: 0x7C5CFF) : palette.base }
+        static var accentEnd: Color { palette == .violet ? Color(hex: 0x3D8BFF) : palette.deep }
         static let success = Color(hex: 0x30D158)
         static let warning = Color(hex: 0xFFD60A)
         static let error = Color(hex: 0xFF453A)
         /// Aliasy używane przez wspólny kod aktualizacji (Updates/*).
-        static let accent = accentStart
-        static let accentLight = Color(hex: 0xB79CFF)
+        static var accent: Color { accentStart }
+        static var accentLight: Color { palette.light }
     }
 
-    static let accentGradient = LinearGradient(
-        colors: [Colors.accentStart, Colors.accentEnd],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
+    static var accentGradient: LinearGradient {
+        LinearGradient(
+            colors: [Colors.accentStart, Colors.accentEnd],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+    }
 
-    static let accentAngularGradient = AngularGradient(
-        colors: [Colors.accentStart, Colors.accentEnd, Colors.accentStart],
-        center: .center
-    )
+    static var accentAngularGradient: AngularGradient {
+        AngularGradient(
+            colors: [Colors.accentStart, Colors.accentEnd, Colors.accentStart],
+            center: .center
+        )
+    }
 
     enum Spacing {
         static let xs: CGFloat = 4

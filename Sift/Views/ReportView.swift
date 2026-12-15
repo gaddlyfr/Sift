@@ -165,20 +165,20 @@ struct ReportHero: View {
         VStack(spacing: Theme.Spacing.s) {
             Text("W \(String(report.year)) roku zwolniłeś")
                 .font(.title3)
-                .foregroundStyle(.white.opacity(0.8))
+                .foregroundStyle(Theme.Colors.onAccent.opacity(0.8))
             Text(Int64(animatedTotal).formattedBytes)
                 .font(.system(size: 72, weight: .heavy, design: .rounded).monospacedDigit())
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.Colors.onAccent)
                 .contentTransition(.numericText())
             Text("miejsca na dysku")
                 .font(.title3)
-                .foregroundStyle(.white.opacity(0.8))
+                .foregroundStyle(Theme.Colors.onAccent.opacity(0.8))
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Theme.Spacing.xxl)
         .background(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(LinearGradient(colors: [Color(hex: 0x4B2BB8), Theme.Colors.accentStart, Theme.Colors.accentEnd],
+                .fill(LinearGradient(colors: [Theme.Colors.palette == .violet ? Color(hex: 0x4B2BB8) : Theme.Colors.accentLight, Theme.Colors.accentStart, Theme.Colors.accentEnd],
                                      startPoint: .topLeading, endPoint: .bottomTrailing))
         )
         .shadow(color: Theme.Colors.accentStart.opacity(0.4), radius: 24)

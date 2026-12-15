@@ -231,7 +231,7 @@ struct OptimizeButton: View {
                     Text(title)
                         .font(.title2.weight(.bold))
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(Theme.Colors.onAccent)
             }
             .scaleEffect(isHovered ? 1.03 : 1)
             .contentShape(Circle())

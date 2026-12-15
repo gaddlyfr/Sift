@@ -45,7 +45,7 @@ struct OnboardingView: View {
                     HStack(alignment: .top, spacing: Theme.Spacing.m) {
                         Text("\(index + 1)")
                             .font(.callout.weight(.bold).monospacedDigit())
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Theme.Colors.onAccent)
                             .frame(width: 26, height: 26)
                             .background(Circle().fill(Theme.accentGradient))
                             .accessibilityHidden(true)
